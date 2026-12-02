@@ -37,7 +37,8 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
-          python -m pip install --disable-pip-version-check requests
+          python -m pip install --disable-pip-version-check requests pillow numpy
+          python -c "from PIL import Image; import numpy; print('Pillow and NumPy ready')"
       - name: Prepare technology soundtrack
         run: |
           python3 scripts/get_music.py tech
@@ -74,7 +75,7 @@ jobs:
           ffmpeg -y -sseof -0.05 -i out/video.mp4 -frames:v 1 /tmp/loop-last.png -loglevel error
           ffmpeg -y -i out/video.mp4 -frames:v 1 /tmp/loop-first.png -loglevel error
           python - <<'PY'
-          from PIL import Image, ImageChops
+          from PIL import Image
           import numpy as np
           a=np.asarray(Image.open('/tmp/loop-first.png').convert('RGB'),dtype=np.int16)
           b=np.asarray(Image.open('/tmp/loop-last.png').convert('RGB'),dtype=np.int16)
