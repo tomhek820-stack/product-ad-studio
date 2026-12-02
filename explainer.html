@@ -119,9 +119,9 @@ const root=document.documentElement;
 const beat=n=>gm.beat(Number(n));
 const cam=gm.camera('#world',{safe:{top:500,bottom:340,left:40,right:40},bounds:'world',breathe:false});
 cam.shot(0,{fit:'#step1',padding:55,blend:false});
-cam.shot(beat(root.dataset.step2Beat)-0.8,{fit:'#step2',padding:55,duration:0.8,ease:'inOut'});
-cam.shot(beat(root.dataset.step3Beat)-0.8,{fit:'#step3',padding:55,duration:0.8,ease:'inOut'});
-cam.shot(beat(root.dataset.recapBeat)-0.8,{fit:'#world',padding:55,duration:0.8,ease:'inOut',overview:true});
+cam.shot(beat(root.dataset.step2Beat)-0.8,{fit:'#step2',padding:55,duration:0.8,ease:'power2.inOut'});
+cam.shot(beat(root.dataset.step3Beat)-0.8,{fit:'#step3',padding:55,duration:0.8,ease:'power2.inOut'});
+cam.shot(beat(root.dataset.recapBeat)-0.8,{fit:'#world',padding:55,duration:0.8,ease:'power2.inOut',overview:true});
 const tl=gm.timeline();
 tl.fromTo('#main-title',{y:55,opacity:0},{y:0,opacity:1,duration:0.9,ease:'expo.out'},0)
   .fromTo('#main-sub',{y:25,opacity:0},{y:0,opacity:1,duration:0.75,ease:'power3.out'},0.35)
