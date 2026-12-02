@@ -103,7 +103,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md
+          git add out/video.html out/video.mp4 assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md
+          git add -f out/video-metadata.json
           git diff --cached --check
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
           git commit -m "Create NEURA 12-second impact drop video"
