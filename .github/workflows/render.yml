@@ -1,0 +1,43 @@
+name: Render Coffee Ad
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coffee-ad-render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install renderer dependency
+        run: python -m pip install -r requirements.txt
+      - name: Verify FFmpeg
+        run: ffmpeg -version
+      - name: Render 20-second MP4
+        run: python render_ad.py --output output/mizaj-coffee-ad.mp4
+      - name: Validate output
+        run: |
+          test -s output/mizaj-coffee-ad.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/mizaj-coffee-ad.mp4
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: mizaj-coffee-ad
+          path: output/mizaj-coffee-ad.mp4
+          if-no-files-found: error
+          retention-days: 14
