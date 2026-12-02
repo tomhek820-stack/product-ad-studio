@@ -35,9 +35,17 @@ body{font-family:Cairo,Arial,sans-serif;color:#fff}
 .cta{position:absolute;bottom:170px;left:70px;right:70px;text-align:center;font-size:58px;font-weight:900}
 .tag{font-size:27px;letter-spacing:8px;color:#9aaec1;margin-top:25px}
 .slam{opacity:0;filter:blur(20px);transform:scale(3);animation:slam .25s cubic-bezier(.2,1.4,.4,1) both}
-.slam-1{animation-delay:1.2s}.slam-2{animation-delay:3.2s}
+.slam-1{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 1.2s both,vanish .18s ease 2.65s forwards}
+.slam-2{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 3.2s both,vanish .2s ease 5.65s forwards}
 .slam-3{animation-delay:6s}.slam-4{animation-delay:6.8s}.slam-5{animation-delay:7.6s}
-.slam-6{animation-delay:9.2s}.slam-7{animation-delay:10.4s}
+.sub.slam-3{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6s both,vanish .18s ease 8.45s forwards}
+.sub.slam-4{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6.8s both,vanish .18s ease 8.55s forwards}
+.word.slam-3{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6s both,vanish .18s ease 8.82s forwards}
+.word.slam-4{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6.8s both,vanish .18s ease 8.82s forwards}
+.word.slam-5{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 7.6s both,vanish .18s ease 8.82s forwards}
+.slam-6{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 9.2s both,vanish .18s ease 10.25s forwards}
+.slam-7{animation-delay:10.4s}
+@keyframes vanish{to{opacity:0;filter:blur(8px);transform:scale(.88) translateY(-20px);visibility:hidden}}
 @keyframes slam{0%{opacity:0;filter:blur(20px);transform:scale(3)}70%{opacity:1;filter:blur(0);transform:scale(.94)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
 .rgb{animation:rgbSequence 12s linear both}
 @keyframes rgbSequence{0%,9.98%,10.85%,26.64%,27.5%,49.98%,50.85%,56.64%,57.5%,63.31%,64.17%,76.64%,77.5%,86.64%,87.5%,100%{text-shadow:none}10%,10.83%,26.66%,27.48%,50%,50.83%,56.66%,57.48%,63.33%,64.15%,76.66%,77.48%,86.66%,87.48%{text-shadow:-3px 0 #ff2d2d,3px 0 #00d4ff}}
