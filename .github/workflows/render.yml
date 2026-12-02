@@ -14,7 +14,7 @@ env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 
 concurrency:
-  group: mizaj-coffee-render
+  group: mizaj-coffee-render-final
   cancel-in-progress: false
 
 jobs:
@@ -57,8 +57,7 @@ jobs:
 
       - name: Create visual review frames
         run: |
-          npx --yes givemotion snapshot video.html
-          npx --yes givemotion review video.html
+          npx --yes givemotion snapshot video.html --max 4 --sheet-only
 
       - name: Render vertical MP4
         run: npx --yes givemotion render video.html -o out/video.mp4 --quality high
