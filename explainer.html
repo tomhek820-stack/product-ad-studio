@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-width="1080" data-height="1920" data-fps="30" data-duration="25" data-safe-zone="shorts" data-bpm="120" data-beat-offset="0" data-bar-offset="0" data-step1-beat="5" data-step2-beat="16" data-step3-beat="28" data-recap-beat="40">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيف يعمل الذكاء الاصطناعي؟ — شرح تقني 25 ثانية</title>
+<style>
+:root{--bg:#050914;--panel:#0a1425;--panel2:#0d1d32;--blue:#258cff;--cyan:#25e5ff;--white:#f3f8ff;--muted:#a8bad0;--line:rgba(48,192,255,.36)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{position:relative;background:radial-gradient(ellipse at 50% 38%,#102747 0%,#081426 44%,#040812 100%)}
+body:before{content:"";position:absolute;inset:0;opacity:.18;background-image:linear-gradient(rgba(38,151,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(38,151,255,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 84%,transparent)}
+.glow{position:absolute;width:900px;height:900px;left:90px;top:550px;border-radius:50%;background:radial-gradient(circle,rgba(0,183,255,.13),transparent 68%);filter:blur(25px);pointer-events:none}
+.topline{position:absolute;top:250px;left:54px;right:54px;text-align:center;z-index:5}
+.kicker{font-size:25px;letter-spacing:.32em;color:var(--cyan);font-weight:700;margin-bottom:24px}
+h1{margin:0 auto;width:970px;font-size:78px;line-height:1.13;font-weight:850;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 0 36px rgba(30,160,255,.28)}
+h1 .accent{color:var(--cyan)}
+.intro{margin:22px auto 0;width:940px;font-size:35px;line-height:1.45;color:#c5d8ed}
+#world{position:absolute;left:0;top:510px;width:3300px;height:1050px;transform-origin:0 0}
+.step{position:absolute;top:90px;width:850px;height:850px;border:2px solid rgba(42,181,255,.48);border-radius:44px;background:linear-gradient(145deg,rgba(15,36,62,.98),rgba(6,16,31,.98));box-shadow:0 0 70px rgba(0,147,255,.13),inset 0 0 45px rgba(0,180,255,.045);overflow:hidden}
+.step:before{content:"";position:absolute;inset:0;border-radius:42px;background:linear-gradient(130deg,rgba(38,158,255,.12),transparent 36%,transparent 70%,rgba(0,226,255,.08));pointer-events:none}
+#step1{left:90px}#step2{left:1225px}#step3{left:2360px}
+.step-no{position:absolute;top:48px;left:0;right:0;text-align:center;font-size:27px;font-weight:800;letter-spacing:.24em;color:var(--cyan)}
+.step h2{position:absolute;top:102px;left:38px;right:38px;margin:0;text-align:center;font-size:61px;line-height:1.15;font-weight:850;letter-spacing:-.04em}
+.step p{position:absolute;top:185px;left:45px;right:45px;margin:0;text-align:center;font-size:33px;line-height:1.4;color:var(--muted)}
+.visual{position:absolute;left:70px;right:70px;top:310px;height:410px;display:flex;align-items:center;justify-content:center}
+.caption{position:absolute;left:45px;right:45px;bottom:45px;text-align:center;font-size:34px;font-weight:650;color:#e8f5ff}
+.data-cloud{position:relative;width:620px;height:340px}
+.data-dot{position:absolute;width:34px;height:34px;border-radius:10px;background:var(--cyan);box-shadow:0 0 28px var(--cyan);animation:float 2.4s ease-in-out infinite}
+.data-dot:nth-child(3n){background:var(--blue);box-shadow:0 0 28px var(--blue);animation-delay:-.8s}
+.data-dot:nth-child(1){left:45px;top:55px}.data-dot:nth-child(2){left:145px;top:20px}.data-dot:nth-child(3){left:260px;top:70px}.data-dot:nth-child(4){left:390px;top:28px}.data-dot:nth-child(5){left:520px;top:88px}.data-dot:nth-child(6){left:90px;top:190px}.data-dot:nth-child(7){left:220px;top:225px}.data-dot:nth-child(8){left:360px;top:190px}.data-dot:nth-child(9){left:500px;top:235px}
+@keyframes float{0%,100%{transform:translateY(0) scale(.9);opacity:.72}50%{transform:translateY(-16px) scale(1.12);opacity:1}}
+.db{position:absolute;left:215px;top:105px;width:190px;height:170px;border-radius:50% / 18%;background:linear-gradient(90deg,#0b3d66,#137fc0 45%,#092c4d);border:3px solid #42dfff;box-shadow:0 0 50px rgba(0,196,255,.55)}
+.db:before,.db:after{content:"";position:absolute;left:-3px;width:190px;height:52px;border:3px solid #42dfff;border-radius:50%;background:#126aa0}
+.db:before{top:34px;background:transparent}.db:after{top:88px;background:transparent}
+.db-label{position:absolute;left:0;right:0;top:165px;text-align:center;font-size:25px;font-weight:800;color:#e8fbff;text-shadow:0 0 16px #00baff}
+.network{width:640px;height:380px;overflow:visible}
+.network line{stroke:#248cff;stroke-width:5;opacity:.7;filter:drop-shadow(0 0 6px #168bff)}
+.network circle{fill:#0c2a49;stroke:#31e7ff;stroke-width:5;filter:drop-shadow(0 0 15px #00bfff);animation:nodePulse 2s ease-in-out infinite}
+.network circle:nth-of-type(3n){fill:#0e5c8c;stroke:#6af3ff}
+@keyframes nodePulse{50%{filter:drop-shadow(0 0 27px #00dfff);r:22}}
+.layers{position:absolute;left:120px;right:120px;top:70px;display:flex;flex-direction:column;gap:25px}
+.layer{height:72px;border:2px solid rgba(54,207,255,.8);border-radius:20px;background:linear-gradient(90deg,rgba(18,72,116,.95),rgba(11,32,60,.9));box-shadow:0 0 30px rgba(0,175,255,.18);display:flex;align-items:center;justify-content:space-around;padding:0 30px}
+.layer i{width:18px;height:18px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+.inference{width:630px;display:flex;flex-direction:column;gap:30px}
+.prompt,.answer{border-radius:25px;padding:27px 30px;border:2px solid rgba(38,199,255,.55);background:rgba(7,28,50,.95);box-shadow:0 0 34px rgba(0,176,255,.13)}
+.prompt small,.answer small{display:block;color:var(--cyan);font-size:23px;font-weight:800;letter-spacing:.15em;margin-bottom:15px}
+.prompt strong,.answer strong{font-size:34px;line-height:1.35}
+.answer{border-color:rgba(51,255,218,.55);box-shadow:0 0 36px rgba(0,255,213,.12)}
+.answer small{color:#59f5d6}
+.connector{position:absolute;top:485px;left:0;width:3300px;height:120px;overflow:visible;pointer-events:none}
+.connector path{fill:none;stroke:#22dfff;stroke-width:8;stroke-linecap:round;stroke-dasharray:18 20;filter:drop-shadow(0 0 12px #00bfff);opacity:.72}
+.packet{position:absolute;left:0;top:535px;width:30px;height:30px;border-radius:50%;background:#e7ffff;box-shadow:0 0 18px 8px #14cfff,0 0 48px 15px rgba(0,153,255,.65);z-index:4}
+.foot{position:absolute;left:55px;right:55px;top:1660px;text-align:center;z-index:6}
+.summary{font-size:39px;font-weight:850;letter-spacing:.01em;color:#eaf7ff;opacity:0;text-shadow:0 0 28px rgba(0,180,255,.5)}
+.summary b{color:var(--cyan);padding:0 12px}
+.smallnote{margin-top:20px;font-size:24px;letter-spacing:.18em;color:#8faac6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header class="topline">
+  <div class="kicker">دليل بصري سريع • 25 ثانية</div>
+  <h1 id="main-title">كيف يعمل <span class="accent">الذكاء الاصطناعي</span>؟</h1>
+  <p class="intro" id="main-sub">ثلاث مراحل تحوّل البيانات إلى إجابات ذكية</p>
+</header>
+<div id="world">
+  <svg class="connector" viewBox="0 0 3300 120" aria-hidden="true">
+    <path id="route1" d="M940 58 C1040 6 1110 6 1210 58"/>
+    <path id="route2" d="M2075 58 C2175 6 2245 6 2345 58"/>
+  </svg>
+  <section class="step" id="step1">
+    <div class="step-no">PHASE 01</div><h2>جمع البيانات</h2><p>نصوص • صور • أصوات • أرقام</p>
+    <div class="visual">
+      <div class="data-cloud">
+        <i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i><i class="data-dot"></i>
+        <div class="db"></div><div class="db-label">DATASET</div>
+      </div>
+    </div>
+    <div class="caption">تجميع أمثلة من العالم الرقمي</div>
+  </section>
+  <section class="step" id="step2">
+    <div class="step-no">PHASE 02</div><h2>تدريب النموذج</h2><p>يكتشف الأنماط والعلاقات</p>
+    <div class="visual">
+      <svg class="network" viewBox="0 0 640 380" role="img" aria-label="شبكة عصبية مبسطة">
+        <g>
+          <line x1="70" y1="70" x2="260" y2="55"/><line x1="70" y1="70" x2="260" y2="180"/><line x1="70" y1="70" x2="260" y2="310"/>
+          <line x1="70" y1="190" x2="260" y2="55"/><line x1="70" y1="190" x2="260" y2="180"/><line x1="70" y1="190" x2="260" y2="310"/>
+          <line x1="70" y1="310" x2="260" y2="55"/><line x1="70" y1="310" x2="260" y2="180"/><line x1="70" y1="310" x2="260" y2="310"/>
+          <line x1="260" y1="55" x2="500" y2="115"/><line x1="260" y1="180" x2="500" y2="115"/><line x1="260" y1="310" x2="500" y2="115"/>
+          <line x1="260" y1="55" x2="500" y2="265"/><line x1="260" y1="180" x2="500" y2="265"/><line x1="260" y1="310" x2="500" y2="265"/>
+        </g>
+        <g><circle cx="70" cy="70" r="20"/><circle cx="70" cy="190" r="20"/><circle cx="70" cy="310" r="20"/>
+          <circle cx="260" cy="55" r="23"/><circle cx="260" cy="180" r="23"/><circle cx="260" cy="310" r="23"/>
+          <circle cx="500" cy="115" r="26"/><circle cx="500" cy="265" r="26"/></g>
+      </svg>
+    </div>
+    <div class="caption">تعديل الأوزان حتى تتحسن النتائج</div>
+  </section>
+  <section class="step" id="step3">
+    <div class="step-no">PHASE 03</div><h2>الاستنتاج</h2><p>يستخدم ما تعلّمه مع مدخل جديد</p>
+    <div class="visual">
+      <div class="inference">
+        <div class="prompt"><small>INPUT / سؤال</small><strong>ما أفضل طريقة لتعلّم البرمجة؟</strong></div>
+        <div class="answer"><small>AI / إجابة</small><strong>ابدأ بالأساسيات، ثم طبّق بمشاريع صغيرة.</strong></div>
+      </div>
+    </div>
+    <div class="caption">إنتاج تنبؤ أو إجابة جديدة</div>
+  </section>
+  <div class="packet" id="packet"></div>
+</div>
+<footer class="foot">
+  <div class="summary" id="summary">بيانات <b>←</b> تدريب <b>←</b> استنتاج</div>
+  <div class="smallnote">من أمثلة كثيرة… إلى نتيجة مفيدة</div>
+</footer>
+<audio src="assets/music.mp3" data-volume="0.35" data-fade-out="1.5"></audio>
+<script>
+const root=document.documentElement;
+const beat=n=>gm.beat(Number(n));
+const cam=gm.camera('#world',{safe:{top:500,bottom:340,left:40,right:40},bounds:'world',breathe:false});
+cam.shot(0,{fit:'#step1',padding:55,blend:false});
+cam.shot(beat(root.dataset.step2Beat)-0.8,{fit:'#step2',padding:55,duration:0.8,ease:'inOut'});
+cam.shot(beat(root.dataset.step3Beat)-0.8,{fit:'#step3',padding:55,duration:0.8,ease:'inOut'});
+cam.shot(beat(root.dataset.recapBeat)-0.8,{fit:'#world',padding:55,duration:0.8,ease:'inOut',overview:true});
+const tl=gm.timeline();
+tl.fromTo('#main-title',{y:55,opacity:0},{y:0,opacity:1,duration:0.9,ease:'expo.out'},0)
+  .fromTo('#main-sub',{y:25,opacity:0},{y:0,opacity:1,duration:0.75,ease:'power3.out'},0.35)
+  .fromTo('#route1,#route2',{strokeDashoffset:180},{strokeDashoffset:0,duration:1.1,ease:'power2.out'},1.6)
+  .fromTo('#packet',{x:900,opacity:0},{x:1180,opacity:1,duration:1.1,ease:'power2.inOut'},2.4)
+  .to('#packet',{x:2320,duration:5.2,ease:'power2.inOut'},8.1)
+  .to('#summary',{opacity:1,y:-12,duration:0.65,ease:'back.out(1.3)'},20.2)
+  .to('#main-title',{textContent:'ثلاث مراحل، <span class="accent">نظام واحد</span>',duration:0.1},20.1)
+  .to('#main-sub',{textContent:'البيانات تُغذّي النموذج… والنموذج يستنتج النتيجة',duration:0.1},20.15);
+</script>
+</body></html>
