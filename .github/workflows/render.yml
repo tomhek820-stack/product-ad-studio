@@ -102,3 +102,5 @@ jobs:
             out/snapshots/
           if-no-files-found: warn
           retention-days: 14
+
+# TIDYFLOW render pipeline: explicit tech soundtrack + 20s loop seam validation.
