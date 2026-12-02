@@ -103,6 +103,8 @@ jobs:
             echo "Generated outputs are unchanged."
           else
             git commit -m "Render 25-second AI technical explainer"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 
