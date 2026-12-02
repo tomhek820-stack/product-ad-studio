@@ -42,6 +42,10 @@ jobs:
         run: |
           python3 scripts/get_music.py tech
           test -s assets/current-music.mp3
+          mkdir -p out/assets
+          cp assets/current-music.mp3 out/assets/current-music.mp3
+          test -s out/assets/current-music.mp3
+          ls -lh assets/current-music.mp3 out/assets/current-music.mp3
       - name: Analyze soundtrack
         run: |
           npx --yes givemotion install
@@ -52,6 +56,7 @@ jobs:
       - name: Capture loop checkpoints
         run: |
           npx --yes givemotion snapshot out/video.html --max 8 --sheet-only
+          test -s out/assets/current-music.mp3
           npx --yes givemotion check out/video.html
       - name: Render 20-second TIDYFLOW seamless loop
         run: npx --yes givemotion render out/video.html -o out/video.mp4 --quality high
