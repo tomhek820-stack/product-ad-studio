@@ -15,7 +15,7 @@ env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 concurrency:
   group: mizaj-coffee-cinematic-render
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -33,10 +33,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg and Python dependency
+      - name: Verify runner FFmpeg and install Python dependency
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          ffmpeg -version
           python -m pip install --disable-pip-version-check requests
       - name: Prepare soundtrack and BPM
         run: python3 scripts/get_music.py
