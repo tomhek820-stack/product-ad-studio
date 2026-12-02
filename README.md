@@ -35,3 +35,14 @@ npx --yes givemotion render explainer.html -o out/video.mp4 --quality high
 ```
 
 The original MIZAJ COFFEE composition remains in `video.html`; the active explainer render uses `explainer.html`.
+
+## Impact / Drop pipeline quality gates
+
+The NEURA Impact/Drop workflow uses `scripts/validate_impact_drop.py` as a reusable two-phase quality gate:
+
+```bash
+python3 scripts/validate_impact_drop.py --phase preflight
+python3 scripts/validate_impact_drop.py --phase postflight
+```
+
+Preflight checks the 9:16 canvas and duration, required impact animation techniques, the seven impact timestamps against the analyzed 150-BPM beat grid, and click/whoosh SFX offsets against the workflow mix. Postflight uses `ffprobe` to verify H.264/AAC, 1080×1920, 30 fps, 12 seconds, and the 20 MB ceiling. CI runs both phases around the render so a visually incomplete source or an invalid final MP4 cannot be marked ready.
