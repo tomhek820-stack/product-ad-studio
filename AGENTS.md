@@ -1,30 +1,33 @@
 # Product Video Studio — Agent Instructions
 
-هذا المستودع مصنع فيديو موشن جرافيك. الهدف: فيديو يبدو سينمائيًا وواقعيًا، وليس لقطات مسطحة.
+## ⛔ قائمة تحقق إلزامية قبل كتابة أي سطر كود
 
-## قواعد إلزامية قبل أي فيديو:
-1. **اقرأ `templates/cinematic-craft.md` بالكامل.** كل مشهد يجب أن يلتزم بقواعد العمق والضوء والمادة والفيزياء والاستمرارية.
-2. **اقرأ `templates/` واختر القالب المناسب** (شرح AI / مفهوم تقني / إعلان منتج).
-3. **اقرأ `assets/brand.md`** والتزم بالألوان والخطوط.
+قبل أن تبدأ كتابة الفيديو، **اطبع في ردك** هذه القائمة وأجب عن كل بند:
+1. [ ] قرأت `templates/cinematic-craft.md` بالكامل
+2. [ ] قرأت `templates/cinematic-starter.html` وسأنسخ أنماطه
+3. [ ] اخترت القالب من `templates/`
+4. [ ] قرأت `assets/brand.md`
+5. [ ] جهّزت الموسيقى بـ `python3 scripts/get_music.py`
 
-## أثناء كتابة الفيديو (givemotion / HTML):
-- لا تضع العناصر في مستوى مسطح. استخدم `perspective` و `transform: translateZ()` لخلق عمق.
-- أضف `filter: blur()` خفيف للخلفيات، و `text-shadow` / `box-shadow` للنصوص والعناصر الرئيسية.
-- الحركة: استخدم `cubic-bezier` مع ارتداد، أو أنماط spring. لا تستخدم `linear`.
-- الانتقالات: استخدم تحول عنصر (morph) أو حركة كاميرا، وليس مجرد fade.
-- أضف `film grain` عبر SVG أو CSS overlay خفيف (opacity 0.05-0.1).
-- كل مشهد له "عنصر بطل" واحد، والباقي أصغر وأبعد.
+**لا تكتب أي HTML حتى تُظهر هذه القائمة للمستخدم.**
 
-## الصوت:
-- شغّل `python3 scripts/get_music.py` أولاً.
-- بعد `npx givemotion audio`، استخدم BPM لمحاذاة الانتقالات.
-- أضف مؤثرات صوتية بسيطة إن أمكن (whoosh, click) عبر `ffmpeg` أو ملفات في `assets/sfx/`.
+## الخطوات الإلزامية
+1. **ابدأ من `templates/cinematic-starter.html` كنسخة أساس**. لا تبدأ من صفحة بيضاء. انسخه إلى `out/video.html` ثم عدّله.
+2. **كل مشهد يجب أن يحتوي على الأقل على**:
+   - 3 طبقات عمق (`.layer-back` / `.layer-mid` / `.layer-front`)
+   - `perspective` على `body` أو الحاوية
+   - `filter:blur()` على الخلفية (2-6px)
+   - `text-shadow` أو `box-shadow` مع توهج على العنصر البطل
+   - `cubic-bezier` مع ارتداد للحركة (مثل `.spring-in`)
+   - `transform:translateZ()` لخلق عمق
+3. **الانتقالات**: استخدم `clip-path` أو `morph` أو حركة كاميرا. **يُمنع** استخدام `fade` المجرد أو `transition:opacity` وحده.
+4. **حبيبات فيلم + تدرج شعاعي**: موجودة في `cinematic-starter.html`، احتفظ بها.
+5. **الصوت**: `python3 scripts/get_music.py` ثم `npx givemotion audio assets/current-music.mp3`، ثم ضع BPM في `data-bpm`.
+6. **الفحص**:
+   - `npx givemotion check out/video.html`
+   - `npx givemotion snapshot out/video.html` — إذا بدت الإطارات مسطحة، **أعد الكتابة من `cinematic-starter.html`**.
+7. **الرندر**: `npx givemotion render out/video.html -o out/video.mp4`
+8. **الرفع**: أنشئ `SELECTION.md` يعدد فيه كيف طبقت كل بند من cinematic-craft، وارفع.
 
-## الفحص:
-- `npx givemotion check` — أصلح كل الأخطاء.
-- `npx givemotion snapshot` — شاهد الإطارات. إذا بدت مسطحة أو "لقطات"، أعد كتابة المشهد بقواعد cinematic-craft.
-- **لا تقبل فيديو يبدو كعرض شرائح.** إذا لزم الأمر، أعد التصميم.
-
-## الرندر والدفع:
-- `npx givemotion render -o out/video.mp4`
-- ارفع إلى المستودع مع `SELECTION.md` يشرح كيف طبقت قواعد cinematic-craft.
+## القاعدة الذهبية
+**فيديو يبدو كعرض شرائح = فشل.** إذا لم تستطع تحقيقه من HTML/CSS، استخدم `three.js` عبر givemotion لتوليد 3D حقيقي.
