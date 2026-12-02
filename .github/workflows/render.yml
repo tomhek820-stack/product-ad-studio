@@ -50,8 +50,7 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           ffmpeg -version
-          python -m pip install --upgrade pip
-          python -m pip install requests
+          python -c "import requests" || python -m pip install --disable-pip-version-check --retries 2 --timeout 20 requests
 
       - name: Fetch free music or create temporary fallback
         env:
