@@ -30,25 +30,25 @@ body{font-family:Inter,Arial,sans-serif;color:#fff}
 .sub{font-size:58px;font-weight:900;line-height:1.35;margin-top:42px;color:#fff}
 .red{color:var(--red);text-shadow:0 0 26px rgba(255,45,45,.55)}
 .cyan{color:var(--cyan);text-shadow:0 0 28px rgba(0,212,255,.55)}
-.words{position:absolute;left:60px;right:60px;top:72%;display:flex;justify-content:center;gap:22px;direction:rtl}
-.word{font-size:58px;font-weight:900;padding:22px 30px;border:2px solid rgba(0,212,255,.55);background:linear-gradient(145deg,rgba(0,212,255,.15),rgba(255,255,255,.025));box-shadow:0 18px 35px #0008,inset 0 0 24px #00d4ff18;border-radius:18px}
+.words{position:absolute;left:60px;right:60px;top:72%;z-index:30;display:flex;justify-content:center;gap:22px;direction:rtl}
+.word{font-size:58px;font-weight:900;color:#0a0e1a;padding:22px 30px;border:2px solid #00d4ff;background:#fff;box-shadow:0 18px 35px #0008,inset 0 0 24px #00d4ff18;border-radius:18px}
 .cta{position:absolute;bottom:170px;left:70px;right:70px;text-align:center;font-size:58px;font-weight:900}
-.tag{font-size:27px;letter-spacing:8px;color:#b7c5d3;margin-top:25px}
+.tag{position:relative;z-index:30;display:inline-block;font-size:27px;letter-spacing:8px;color:#0a0e1a;background:#fff;padding:10px 18px;border-radius:8px;margin-top:25px}
 .slam{opacity:0;filter:blur(20px);transform:scale(3);animation:slam .25s cubic-bezier(.2,1.4,.4,1) both}
-.slam-1{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 2s both,vanish .18s ease 2.25s forwards}
-.slam-2{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 2.4s both,vanish .2s ease 4.75s forwards}
-.slam-3{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 5.2s both,vanish .18s ease 7.7s forwards}
-.slam-4{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 5.6s both,vanish .18s ease 7.7s forwards}
-.slam-5{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6s both,vanish .18s ease 7.7s forwards}
-.slam-6{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 8s both,vanish .18s ease 10.2s forwards}
-.slam-7{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 10.8s both}
+.slam-1{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 2s both,vanish .18s ease 3s forwards}
+.slam-2{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 3.2s both,vanish .2s ease 4.95s forwards}
+.slam-3{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 5.2s both,vanish .18s ease 7.8s forwards}
+.slam-4{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 5.6s both,vanish .18s ease 7.8s forwards}
+.slam-5{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 6s both,vanish .18s ease 7.8s forwards}
+.slam-6{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 8s both,vanish .18s ease 9.8s forwards}
+.slam-7{animation:slam .25s cubic-bezier(.2,1.4,.4,1) 10s both}
 @keyframes vanish{to{opacity:0;filter:blur(8px);transform:scale(.88) translateY(-20px);visibility:hidden}}
 @keyframes slam{0%{opacity:0;filter:blur(20px);transform:scale(3);text-shadow:-3px 0 #ff2d2d,3px 0 #00d4ff}40%{opacity:1;filter:blur(0);transform:scale(.94);text-shadow:-3px 0 #ff2d2d,3px 0 #00d4ff}100%{opacity:1;filter:blur(0);transform:scale(1);text-shadow:none}}
 @keyframes rgbSequence{0%,9.98%,10.85%,26.64%,27.5%,49.98%,50.85%,56.64%,57.5%,63.31%,64.17%,76.64%,77.5%,86.64%,87.5%,100%{text-shadow:none}10%,10.83%,26.66%,27.48%,50%,50.83%,56.66%,57.48%,63.33%,64.15%,76.66%,77.48%,86.66%,87.48%{text-shadow:-3px 0 #ff2d2d,3px 0 #00d4ff}}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20;animation:flashSequence 12s steps(1,end) both}
-@keyframes flashSequence{0%,16.66%,17.22%,19.99%,20.55%,43.32%,43.88%,46.66%,47.22%,49.99%,50.55%,66.66%,67.22%,89.99%,90.55%,100%{opacity:0}16.67%,17.21%,20%,20.54%,43.33%,43.87%,46.67%,47.21%,50%,50.54%,66.67%,67.21%,90%,90.54%{opacity:1}}
-@keyframes shakeSequence{0%,16.67%,18.34%,20%,21.67%,43.33%,45%,46.67%,48.34%,50%,51.67%,66.67%,68.34%,90%,91.67%,100%{transform:translate(0,0)}17.07%,20.4%,43.73%,47.07%,50.4%,67.07%,90.4%{transform:translate(-8px,4px)}17.47%,20.8%,44.13%,47.47%,50.8%,67.47%,90.8%{transform:translate(6px,-3px)}17.92%,21.25%,44.58%,47.92%,51.25%,67.92%,91.25%{transform:translate(-4px,2px)}}
-@keyframes zoomSequence{0%,16.67%,19.17%,20%,22.5%,43.33%,45.83%,46.67%,49.17%,50%,52.5%,66.67%,69.17%,90%,92.5%,100%{scale:1}16.8%,20.1%,43.5%,46.8%,50.1%,66.8%,90.1%{scale:1.08}}
+@keyframes flashSequence{0%,16.66%,17.22%,26.66%,27.22%,43.32%,43.88%,46.66%,47.22%,49.99%,50.55%,66.66%,67.22%,83.32%,83.88%,100%{opacity:0}16.67%,17.21%,26.67%,27.21%,43.33%,43.87%,46.67%,47.21%,50%,50.54%,66.67%,67.21%,83.33%,83.87%{opacity:1}}
+@keyframes shakeSequence{0%,16.67%,18.34%,26.67%,28.34%,43.33%,45%,46.67%,48.34%,50%,51.67%,66.67%,68.34%,83.33%,85%,100%{transform:translate(0,0)}17.07%,27.07%,43.73%,47.07%,50.4%,67.07%,83.73%{transform:translate(-8px,4px)}17.47%,27.47%,44.13%,47.47%,50.8%,67.47%,84.13%{transform:translate(6px,-3px)}17.92%,27.92%,44.58%,47.92%,51.25%,67.92%,84.58%{transform:translate(-4px,2px)}}
+@keyframes zoomSequence{0%,16.67%,19.17%,26.67%,29.17%,43.33%,45.83%,46.67%,49.17%,50%,52.5%,66.67%,69.17%,83.33%,85.83%,100%{scale:1}16.8%,26.8%,43.5%,46.8%,50.1%,66.8%,83.5%{scale:1.08}}
 @keyframes corePulse{to{filter:brightness(1.3);transform:translate(-50%,-50%) translateZ(115px) scale(1.045)}}
 .scan{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 28px var(--cyan);opacity:.7;animation:scan 3s linear infinite}
 @keyframes scan{to{transform:translateY(1920px)}}
@@ -63,9 +63,9 @@ body{font-family:Inter,Arial,sans-serif;color:#fff}
   <div class="brand">A NEW INTELLIGENCE · <b>NEURA</b></div>
   <div class="core"></div>
   <div class="copy">
-   <div class="eyebrow slam slam-1 rgb">فكّر بشكل مختلف</div>
+   <div class="eyebrow slam slam-1 rgb">فكّر</div>
    <div class="hero slam slam-2 rgb">NEURA</div>
-   <div class="sub slam slam-6">ذكاءٌ يحوّل <span class="cyan">الفكرة</span> إلى <span class="red">إنجاز</span></div>
+   <div class="sub slam slam-6">من <span class="cyan">فكرة</span> إلى <span class="red">إنجاز</span></div>
   </div>
   <div class="words">
    <div class="word slam slam-3">يفهم</div>
