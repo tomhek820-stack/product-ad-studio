@@ -28,7 +28,7 @@
 - Cinematic craft: radial light, restrained glow, film grain, depth, parallax and one focal action at a time.
 
 ## Beat map
-Target tempo: 150 BPM; one beat = 60/150 = 0.4 seconds. Downbeat offset = 0 seconds.
+Detected tempo: 150 BPM (149.974 BPM measured); one beat = 60/150 = 0.4 seconds. First detected beat/downbeat offset = 0.39 seconds. The listed impact timestamps land on the corresponding detected beats.
 | Time | Beat | Event |
 |---:|---:|---|
 | 2.00s | 5 | First title / opening impact |
