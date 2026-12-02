@@ -76,10 +76,12 @@ print("No verifiable free-library audio URL configured; generating a temporary F
 cmd=[
  "ffmpeg","-y","-f","lavfi","-i",
  "sine=frequency=110:sample_rate=44100:duration=25",
- "-af","volume='0.16+0.045*sin(2*PI*2*t)',afade=t=in:st=0:d=0.8,afade=t=out:st=23.5:d=1.5",
+ "-af","tremolo=f=2:d=0.55,volume=0.22,afade=t=in:st=0:d=0.8,afade=t=out:st=23.5:d=1.5",
  "-codec:a","libmp3lame","-b:a","128k",str(OUT)
 ]
-subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True)
+result=subprocess.run(cmd,check=False,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True)
+if result.returncode:
+    raise RuntimeError(f"FFmpeg fallback failed: {result.stderr[-1800:]}")
 (ROOT/"assets/music-meta.json").write_text(json.dumps({
  "source":"FFmpeg temporary synthesized tone (not a downloaded music track)",
  "bpm":120,"beat_offset":0,"bar_offset":0,
