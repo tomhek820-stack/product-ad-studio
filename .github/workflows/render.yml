@@ -20,7 +20,7 @@ env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 
 concurrency:
-  group: ai-explainer-render-final2
+  group: ai-explainer-render-final3
   cancel-in-progress: false
 
 jobs:
@@ -83,7 +83,7 @@ jobs:
 
       - name: Review vertical composition
         run: |
-          npx --yes givemotion snapshot explainer.html --max 8
+          npx --yes givemotion snapshot explainer.html --max 4 --sheet-only
           npx --yes givemotion check explainer.html
 
       - name: Render 25-second vertical MP4
