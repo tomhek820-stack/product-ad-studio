@@ -1,14 +1,19 @@
 {
-  "source": "FFmpeg temporary synthesized tone (not a downloaded music track)",
-  "bpm": 120,
-  "beat_offset": 0.5,
-  "bar_offset": 0.0,
-  "note": "Replace with a properly licensed music file and set MUSIC_URL/MUSIC_BPM before publishing.",
-  "analyzed_bpm": 120.0,
+  "source": "DURU-AI CC0 BGM library",
+  "url": "https://raw.githubusercontent.com/uncle-sheepsky/duru-ai-cc0-bgm/main/mp3/duru-ai-ep2-music.mp3",
+  "bpm": 120.0,
+  "license_note": "CC0 1.0 Universal — public domain dedication; no attribution required.",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://github.com/uncle-sheepsky/duru-ai-cc0-bgm/blob/main/LICENSE",
+  "artist": "DURU-AI",
+  "title": "DURU-AI EP2 Music",
+  "analyzed_bpm": 90.0,
+  "beat_offset": 0.32,
+  "bar_offset": 2.32,
   "arrival_beats": {
-    "step1": 4,
-    "step2": 15,
-    "step3": 27,
-    "recap": 39
+    "step1": 3,
+    "step2": 12,
+    "step3": 21,
+    "recap": 30
   }
 }
