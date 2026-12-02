@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
 
+env:
+  GIVEMOTION_CHROME_ARGS: "--no-sandbox"
+
 concurrency:
   group: mizaj-coffee-render
   cancel-in-progress: false
