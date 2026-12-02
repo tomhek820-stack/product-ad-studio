@@ -15,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: neura-impact-drop
+  group: tidyflow-seamless-loop
   cancel-in-progress: true
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
