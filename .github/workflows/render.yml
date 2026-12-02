@@ -3,8 +3,9 @@ name: Render AI Technical Explainer
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "out/video.mp4"
+    paths:
+      - "video.html"
+      - "scripts/create_audio.py"
       - "assets/music.mp3"
       - "assets/music-meta.json"
       - "assets/music-analysis.txt"
