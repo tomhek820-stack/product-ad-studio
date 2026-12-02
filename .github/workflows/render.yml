@@ -1,10 +1,13 @@
-name: Render MIZAJ COFFEE Ad
+name: Render AI Technical Explainer
 
 on:
   push:
     branches: [main]
     paths-ignore:
       - "out/video.mp4"
+      - "assets/music.mp3"
+      - "assets/music-meta.json"
+      - "assets/music-analysis.txt"
   workflow_dispatch:
 
 permissions:
@@ -14,15 +17,15 @@ env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 
 concurrency:
-  group: mizaj-coffee-render-final
+  group: ai-explainer-render
   cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: true
@@ -32,61 +35,80 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Set up Python (ambient audio generator)
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg and requests
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          ffmpeg -version
+          python -m pip install --upgrade pip
+          python -m pip install requests
 
-      - name: Generate original ambient soundtrack
-        run: python scripts/create_audio.py
+      - name: Fetch free music or create temporary fallback
+        env:
+          MUSIC_URL: ${{ secrets.MUSIC_URL }}
+          MUSIC_SOURCE: ${{ vars.MUSIC_SOURCE }}
+          MUSIC_BPM: ${{ vars.MUSIC_BPM }}
+          MUSIC_LICENSE_NOTE: ${{ vars.MUSIC_LICENSE_NOTE }}
+          FMA_API_KEY: ${{ secrets.FMA_API_KEY }}
+          FMA_TRACK_ID: ${{ vars.FMA_TRACK_ID }}
+        run: python scripts/fetch_music.py
 
-      - name: Install givemotion browser runtime
+      - name: Install givemotion runtime
         run: npx --yes givemotion install
 
-      - name: Check givemotion environment
+      - name: Check runtime
         run: npx --yes givemotion doctor
 
-      - name: Validate composition
-        run: npx --yes givemotion check video.html
+      - name: Validate explainer composition
+        run: npx --yes givemotion check explainer.html
 
-      - name: Create visual review frames
+      - name: Analyze music beats
         run: |
-          npx --yes givemotion snapshot video.html --max 4 --sheet-only
+          mkdir -p assets out
+          npx --yes givemotion audio assets/music.mp3 2>&1 | tee assets/music-analysis.txt
 
-      - name: Render vertical MP4
-        run: npx --yes givemotion render video.html -o out/video.mp4 --quality high
+      - name: Align camera transitions to detected beats
+        run: python scripts/sync_beats.py
 
-      - name: Validate final video
+      - name: Review vertical composition
+        run: |
+          npx --yes givemotion snapshot explainer.html --max 8
+          npx --yes givemotion check explainer.html
+
+      - name: Render 25-second vertical MP4
+        run: npx --yes givemotion render explainer.html -o out/video.mp4 --quality high
+
+      - name: Validate video output
         run: |
           test -s out/video.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 out/video.mp4
           DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/video.mp4)
-          python -c "import sys; d=float(sys.argv[1]); assert 19.8 <= d <= 20.2, f'Expected 20 seconds, got {d}'" "$DURATION"
+          python -c "import sys; d=float(sys.argv[1]); assert 24.8 <= d <= 25.2, f'Expected 25 seconds, got {d}'" "$DURATION"
 
-      - name: Commit rendered MP4 to repository
+      - name: Commit video and soundtrack
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.mp4
+          git add explainer.html assets/music.mp3 assets/music-meta.json assets/music-analysis.txt out/video.mp4
           if git diff --cached --quiet; then
-            echo "Rendered video is unchanged."
+            echo "Generated outputs are unchanged."
           else
-            git commit -m "Render MIZAJ COFFEE vertical ad"
+            git commit -m "Render 25-second AI technical explainer"
             git push origin HEAD:main
           fi
 
-      - name: Upload render and review pack
+      - name: Upload render and review frames
         uses: actions/upload-artifact@v4
         with:
-          name: mizaj-coffee-givemotion-review
+          name: ai-technical-explainer-review
           path: |
             out/video.mp4
+            assets/music.mp3
+            assets/music-analysis.txt
             snapshots/
             review/
           if-no-files-found: warn
