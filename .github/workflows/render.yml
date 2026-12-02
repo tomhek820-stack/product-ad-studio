@@ -26,8 +26,11 @@ jobs:
           cache: pip
       - name: Install renderer dependency
         run: python -m pip install -r requirements.txt
-      - name: Verify FFmpeg
-        run: ffmpeg -version
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
       - name: Render 20-second MP4
         run: python render_ad.py --output output/mizaj-coffee-ad.mp4
       - name: Validate output
