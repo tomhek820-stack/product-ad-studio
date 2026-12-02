@@ -20,7 +20,7 @@ env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 
 concurrency:
-  group: ai-explainer-render
+  group: ai-explainer-render-fast
   cancel-in-progress: false
 
 jobs:
