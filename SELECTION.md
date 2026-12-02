@@ -45,7 +45,7 @@ SFX: click at all seven impact times. The opening remains visually restrained fo
 ## Validation
 The GitHub Actions workflow runs:
 1. `npx givemotion check out/video.html`
-2. `npx givemotion snapshot out/video.html --max 12 --sheet-only`
+2. `npx givemotion snapshot out/video.html --max 8 --sheet-only`
 3. Givemotion render.
 4. FFmpeg H.264/AAC encode and ffprobe assertions for duration, dimensions, frame rate and file size.
 
