@@ -32,15 +32,15 @@ Target tempo: 150 BPM; one beat = 60/150 = 0.4 seconds. Downbeat offset = 0 seco
 | Time | Beat | Event |
 |---:|---:|---|
 | 2.00s | 5 | First title / opening impact |
-| 2.40s | 6 | NEURA hero reveal |
+| 3.20s | 8 | NEURA hero reveal |
 | 5.20s | 13 | First keyword: يفهم |
 | 5.60s | 14 | Second keyword: ينظّم |
 | 6.00s | 15 | Third keyword: ينفّذ |
 | 8.00s | 20 | Main AI benefit reveal |
-| 10.80s | 27 | Final CTA impact |
+| 10.00s | 25 | Final CTA impact |
 
-Transitions: whoosh at 4.40s, 7.60s and 10.00s.
-SFX: click at all seven impact times. The opening remains visually restrained for the first 2 seconds.
+Transitions: whoosh at 4.80s, 7.60s and 9.60s.
+SFX: click at all seven impact times. The opening remains visually restrained for the first 2 seconds. Each keyword card uses a high-contrast white backing above the impact flash.
 
 ## Validation
 The GitHub Actions workflow runs:
