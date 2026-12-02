@@ -14,8 +14,12 @@ def number(pattern,default):
     return float(m.group(1)) if m else float(default)
 bpm=number(r"(?:tempo|bpm)\s*[:=]?\s*([0-9]+(?:\.[0-9]+)?)",meta.get("bpm",120))
 bpm=max(50,min(200,bpm))
-beat_offset=number(r"beat(?:\s+offset)?\s*[:=]\s*(-?[0-9]+(?:\.[0-9]+)?)",meta.get("beat_offset",0))
-bar_offset=number(r"bar(?:\s+offset)?\s*[:=]\s*(-?[0-9]+(?:\.[0-9]+)?)",meta.get("bar_offset",0))
+first_beat=re.search(r"first beat at\s+(-?[0-9]+(?:\.[0-9]+)?)s",raw,re.I)
+explicit_beat_offset=re.search(r"^beat offset\s*[:=]\s*(-?[0-9]+(?:\.[0-9]+)?)",raw,re.I|re.M)
+beat_offset=float(first_beat.group(1)) if first_beat else (float(explicit_beat_offset.group(1)) if explicit_beat_offset else float(meta.get("beat_offset",0)))
+first_downbeat=re.search(r"downbeats:\s*(-?[0-9]+(?:\.[0-9]+)?)",raw,re.I)
+explicit_bar_offset=re.search(r"^bar offset\s*[:=]\s*(-?[0-9]+(?:\.[0-9]+)?)",raw,re.I|re.M)
+bar_offset=float(first_downbeat.group(1)) if first_downbeat else (float(explicit_bar_offset.group(1)) if explicit_bar_offset else float(meta.get("bar_offset",0)))
 # Target arrival moments in seconds. Convert each to the nearest detected beat.
 targets=[2.5,8.0,14.0,20.0]
 beat_indices=[max(0,round((t-beat_offset)*bpm/60)) for t in targets]
