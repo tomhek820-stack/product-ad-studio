@@ -6,14 +6,5 @@
   "license": "CC0 1.0 Universal",
   "license_url": "https://github.com/uncle-sheepsky/duru-ai-cc0-bgm/blob/main/LICENSE",
   "artist": "DURU-AI",
-  "title": "DURU-AI EP2 Music",
-  "analyzed_bpm": 90.0,
-  "beat_offset": 0.32,
-  "bar_offset": 2.32,
-  "arrival_beats": {
-    "step1": 3,
-    "step2": 12,
-    "step3": 21,
-    "recap": 30
-  }
+  "title": "DURU-AI EP2 Music"
 }
