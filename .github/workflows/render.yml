@@ -1,4 +1,4 @@
-name: Render NOVA TECH 25-second cinematic video
+name: Render TIDYFLOW 20-second seamless loop
 on:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ permissions:
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 concurrency:
-  group: nova-tech-cinematic-render
+  group: tidyflow-seamless-loop
   cancel-in-progress: true
 jobs:
   render:
@@ -38,36 +38,54 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
           python -m pip install --disable-pip-version-check requests
-      - name: Prepare soundtrack and BPM
-        run: python3 scripts/get_music.py
+      - name: Prepare technology soundtrack
+        run: |
+          python3 scripts/get_music.py tech
+          test -s assets/current-music.mp3
       - name: Analyze soundtrack
         run: |
           npx --yes givemotion install
           npx --yes givemotion doctor
           npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
-      - name: Validate cinematic composition
+      - name: Validate cinematic loop
         run: npx --yes givemotion check out/video.html
-      - name: Capture composition snapshots
+      - name: Capture loop checkpoints
         run: |
-          npx --yes givemotion snapshot out/video.html --max 6 --sheet-only
+          npx --yes givemotion snapshot out/video.html --max 8 --sheet-only
           npx --yes givemotion check out/video.html
-      - name: Render 25-second vertical NOVA TECH video
+      - name: Render 20-second TIDYFLOW seamless loop
         run: npx --yes givemotion render out/video.html -o out/video.mp4 --quality high
-      - name: Validate MP4
+      - name: Validate MP4 dimensions, fps, duration and loop seam
         run: |
+          set -euo pipefail
           test -s out/video.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 out/video.mp4
           DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/video.mp4)
-          python -c "import sys; d=float(sys.argv[1]); assert 24.8 <= d <= 25.2, f'Expected 25 seconds, got {d}'" "$DURATION"
+          python -c "import sys; d=float(sys.argv[1]); assert 19.95 <= d <= 20.05, f'Expected 20 seconds, got {d}'" "$DURATION"
+          SIZE=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 out/video.mp4)
+          test "$SIZE" = "1080x1920"
+          FPS=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 out/video.mp4)
+          test "$FPS" = "30/1"
+          ffmpeg -y -sseof -0.05 -i out/video.mp4 -frames:v 1 /tmp/loop-last.png -loglevel error
+          ffmpeg -y -i out/video.mp4 -frames:v 1 /tmp/loop-first.png -loglevel error
+          python - <<'PY'
+          from PIL import Image, ImageChops
+          import numpy as np
+          a=np.asarray(Image.open('/tmp/loop-first.png').convert('RGB'),dtype=np.int16)
+          b=np.asarray(Image.open('/tmp/loop-last.png').convert('RGB'),dtype=np.int16)
+          mae=float(np.abs(a-b).mean())
+          print(f'Loop seam mean absolute pixel difference: {mae:.3f}')
+          assert mae < 8.0, f'Loop seam mismatch too high: {mae:.3f}'
+          PY
       - name: Commit rendered video and soundtrack
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.mp4 assets/current-music.mp3 assets/music.mp3 assets/music-meta.json assets/music-analysis.txt
+          git add out/video.mp4 assets/current-music.mp3 assets/music-analysis.txt
           if git diff --cached --quiet; then
             echo "Generated outputs are unchanged."
           else
-            git commit -m "Render NOVA TECH 25-second cinematic video"
+            git commit -m "Render TIDYFLOW 20-second seamless loop"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
@@ -75,12 +93,12 @@ jobs:
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nova-tech-cinematic-review
+          name: tidyflow-seamless-loop-review
           path: |
             out/video.mp4
             out/video.html
             assets/current-music.mp3
             assets/music-analysis.txt
-            snapshots/
+            out/snapshots/
           if-no-files-found: warn
           retention-days: 14
