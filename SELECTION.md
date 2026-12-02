@@ -31,16 +31,16 @@
 Target tempo: 150 BPM; one beat = 60/150 = 0.4 seconds. Downbeat offset = 0 seconds.
 | Time | Beat | Event |
 |---:|---:|---|
-| 1.20s | 3 | First title / opening impact |
-| 3.20s | 8 | NEURA hero reveal |
-| 6.00s | 15 | First benefit impact |
-| 6.80s | 17 | Second benefit impact |
-| 7.60s | 19 | Third benefit impact |
-| 9.20s | 23 | Power statement |
-| 10.40s | 26 | Final CTA impact |
+| 2.00s | 5 | First title / opening impact |
+| 2.40s | 6 | NEURA hero reveal |
+| 5.20s | 13 | First keyword: يفهم |
+| 5.60s | 14 | Second keyword: ينظّم |
+| 6.00s | 15 | Third keyword: ينفّذ |
+| 8.00s | 20 | Main AI benefit reveal |
+| 10.80s | 27 | Final CTA impact |
 
-Transitions: whoosh at 2.80s, 5.60s and 8.80s.
-SFX: click at all seven impact times.
+Transitions: whoosh at 4.40s, 7.60s and 10.00s.
+SFX: click at all seven impact times. The opening remains visually restrained for the first 2 seconds.
 
 ## Validation
 The GitHub Actions workflow runs:
