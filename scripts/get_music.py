@@ -1,33 +1,35 @@
 #!/usr/bin/env python3
-"""Prepare soundtrack copies for both repository assets and givemotion's out/ page root."""
-from pathlib import Path
-import json, re, shutil, subprocess, sys
+"""يجلب موسيقى حسب النبرة. الاستخدام: python3 scripts/get_music.py [warm|tech|energetic]"""
+import os, sys, random, shutil, subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
-subprocess.run([sys.executable, str(ROOT / "scripts/fetch_music.py")], cwd=ROOT, check=True)
+MOOD = sys.argv[1] if len(sys.argv) > 1 else "warm"
+OUT = "assets/current-music.mp3"
+DURATION = 25
 
-source = ROOT / "assets/music.mp3"
-if not source.is_file() or source.stat().st_size < 10_000:
-    raise SystemExit("No usable soundtrack was produced")
+def from_library():
+    mood_dir = f"assets/music/{MOOD}"
+    if os.path.isdir(mood_dir):
+        files = [f for f in os.listdir(mood_dir) if f.endswith((".mp3",".wav",".m4a"))]
+        if files:
+            chosen = os.path.join(mood_dir, random.choice(files))
+            shutil.copy(chosen, OUT)
+            print(f"[{MOOD}] استخدمت: {chosen} -> {OUT}")
+            return True
+    return False
 
-# Keep the canonical copy in assets for provenance and commit/artifact collection.
-canonical = ROOT / "assets/current-music.mp3"
-shutil.copy2(source, canonical)
+def generate_warm():
+    subprocess.run(["bash", "scripts/make_warm_music.sh"], check=True)
+    return True
 
-# givemotion renders out/video.html with out/ as its document root.
-# Therefore the relative URL assets/current-music.mp3 must exist under out/assets/.
-render_assets = ROOT / "out/assets"
-render_assets.mkdir(parents=True, exist_ok=True)
-render_track = render_assets / "current-music.mp3"
-shutil.copy2(source, render_track)
+def generate_fallback():
+    cmd = ["ffmpeg","-y","-f","lavfi","-i",f"sine=frequency=220:duration={DURATION}",
+           "-af",f"volume=0.12,afade=t=in:st=0:d=2,afade=t=out:st={DURATION-3}:d=3",
+           "-c:a","libmp3lame","-q:a","9",OUT]
+    subprocess.run(cmd, check=True, capture_output=True)
+    print(f"نغمة بديلة: {OUT}")
+    return True
 
-meta = json.loads((ROOT / "assets/music-meta.json").read_text(encoding="utf-8"))
-bpm = float(meta.get("analyzed_bpm") or meta.get("bpm") or 120)
-page_path = ROOT / "out/video.html"
-if not page_path.is_file():
-    raise SystemExit(f"Missing render composition: {page_path}")
-page = page_path.read_text(encoding="utf-8")
-page = re.sub(r'data-bpm="[^"]+"', f'data-bpm="{bpm:g}"', page, count=1)
-page_path.write_text(page, encoding="utf-8")
-
-print(f"Prepared {canonical.relative_to(ROOT)} and {render_track.relative_to(ROOT)} ({render_track.stat().st_size} bytes); BPM={bpm:g}")
+if __name__ == "__main__":
+    if not from_library():
+        print(f"لا توجد موسيقى في assets/music/{MOOD}/ — أولّد موسيقى دافئة")
+        generate_warm()
