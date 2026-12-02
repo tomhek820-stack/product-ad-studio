@@ -1,0 +1,11 @@
+music.mp3: 25s
+tempo: 120 BPM (one beat = 0.5s), first beat at 0.364s
+beats:      0.364 0.864 1.364 1.864 2.364 2.864 3.364 3.863 4.363 4.863 5.363 5.863 6.363 6.863 7.362 7.862 … (50 total)
+downbeats:  0.864 2.864 4.863 6.863 8.862 10.861 12.861 14.860 16.860 18.859 20.858 22.858 24.857   (bar starts: good places to cut)
+big hits:   
+biggest hits (best moments for a logo or a cut): 0.32s 0.86s 3.86s 11.36s 12.87s 15.86s 20.37s 23.36s
+quiet gaps (a breath before a drop): 0.00-0.50s, 22.50-23.50s
+loudness per second (0-1): 0.29 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.57 0.07 0
+In a composition: const music = gm.audio('music.mp3'); music.beats / music.downbeats / music.beat(t)
+Beat grid you can use while building timelines (no waiting): <html data-bpm="120.034" data-beat-offset="0.364" data-bar-offset="0.864">
+  then gm.beat(8) = 4.363s (beat 0 is the first beat), gm.bar(2) = 4.863s (4 beats per bar; set data-beats-per-bar to change)

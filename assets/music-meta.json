@@ -1,0 +1,14 @@
+{
+  "source": "FFmpeg temporary synthesized tone (not a downloaded music track)",
+  "bpm": 120,
+  "beat_offset": 0.5,
+  "bar_offset": 0.0,
+  "note": "Replace with a properly licensed music file and set MUSIC_URL/MUSIC_BPM before publishing.",
+  "analyzed_bpm": 120.0,
+  "arrival_beats": {
+    "step1": 4,
+    "step2": 15,
+    "step3": 27,
+    "recap": 39
+  }
+}
