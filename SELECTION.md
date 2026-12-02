@@ -1,20 +1,25 @@
-# Creative selection — MIZAJ COFFEE (cinematic starter adaptation)
+# NOVA TECH — Selection & Production Notes
 
-## Mandatory base
-- Started by adapting `templates/cinematic-starter.html`; retained its radial-gradient atmosphere, film-grain overlay, perspective camera, depth layers, spring easing and cinematic reveal language.
-- Four timed scenes, 20 seconds total, 1080×1920, 30 fps.
+## Files created
+- `assets/brands/nova-tech.md`: created because the brand file did not exist; derived from the `تقنية / AI` row in `AGENTS.md`.
+- `templates/ai-tool-explainer.md`: created because no matching AI-tool explainer template existed.
+- `out/video.html`: replaced the prior brand composition with NOVA TECH, using the depth-layer and motion foundation of `templates/cinematic-starter.html`.
+- `SELECTION.md`: this production record.
 
-## Craft checklist
-- **Depth:** every scene has `.layer-back`, `.layer-mid`, and `.layer-front`; body perspective; Z separation and camera push.
-- **Light:** warm amber radial key light, restrained glow on hero typography/product, soft contact shadows, dark vignette and subtle grain.
-- **Material:** dimensional illustrated ceramic cup, coffee surface, pouch and label with layered gradients, highlights and shadows. Artwork is original CSS, not a photograph.
-- **Physics:** steam drift, floating beans, gentle product movement, and `cubic-bezier(.34,1.56,.64,1)` spring entry.
-- **Continuity:** repeated coffee-bean motif, warm palette and cup-to-pack narrative; sensory opening returns as a premium branded end card.
-- **Transitions:** timed morph hand-offs and directional caramel light sweeps; no fade-only scene transitions.
-- **Sound:** repository soundtrack prepared by `scripts/get_music.py`, analyzed by givemotion; soundtrack metadata BPM is placed in `data-bpm`.
+## Cinematic craft
+- Three depth planes: `.layer-back`, `.layer-mid`, and `.layer-front`, with perspective, separate `translateZ()` values, and background blur.
+- Radial lighting, subtle film grain, restrained cyan/orange glow, and soft glass-panel shadows.
+- Spring-like `cubic-bezier()` motion and animated `clip-path` scene transitions, not fade-only cuts.
+- NOVA TECH is the continuity anchor; the opening signal motif returns in the closing brand reveal.
+- Five timed beats over 25 seconds, with one principal visual message per scene.
 
-## Story
-0–5s sensory hook and warm cup → 5–10s aroma/caramel → 10–15s product-pack reveal → 15–20s MIZAJ COFFEE hero end card and CTA.
+## Givemotion
+- `gm.timeline()` choreographs timed scenes and staggered interface reveals.
+- CI analyzes `assets/current-music.mp3` with `givemotion audio` and writes detected BPM into the composition.
+- CI runs `givemotion check`, captures snapshots, and renders the final MP4.
 
-## Brand accuracy
-Only the name and supplied creative direction are treated as confirmed. Packaging and wordmark are illustrative; no unsupported product claims or fake official logo are used.
+## Audio
+The current track is documented in `assets/music-meta.json` as DURU-AI CC0 BGM under CC0 1.0 Universal. It is suitable for a technology explainer and requires no attribution. The pipeline prepares `assets/current-music.mp3` and its render-root copy under `out/assets/`.
+
+## Delivery
+1080×1920, 9:16, 30 fps, 25 seconds. Output: `out/video.mp4`.
