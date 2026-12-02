@@ -5,7 +5,7 @@ This repository contains a givemotion product ad and a separate 25-second Arabic
 ## AI explainer
 - `explainer.html` — 1080×1920, 9:16, 30 fps, 25 seconds.
 - `explainer-brief.md` — creative direction and timed stages.
-- `scripts/fetch_music.py` — downloads a configured free-library audio URL using `requests`; optional Free Music Archive API support; FFmpeg fallback if unavailable.
+- `scripts/fetch_music.py` — downloads a CC0 1.0 background track from the DURU-AI CC0 music library using `requests` by default; accepts a configured free-library URL or optional Free Music Archive API; FFmpeg fallback if unavailable.
 - `scripts/sync_beats.py` — reads `givemotion audio` analysis and aligns camera arrivals to detected beats.
 - `assets/music.mp3` — soundtrack generated/downloaded during CI.
 - `out/video.mp4` — final rendered video committed by GitHub Actions.
