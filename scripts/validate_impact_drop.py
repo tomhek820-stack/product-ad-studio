@@ -75,7 +75,7 @@ def preflight() -> None:
         "depth blur": ["filter:blur("],
         "impact flash": [".flash", "@keyframes flashSequence", "background:#fff"],
         "screen shake": ["@keyframes shakeSequence", "animation:shakeSequence"],
-        "zoom punch": ["@keyframes zoomSequence", "animation:shakeSequence", "animation:zoomSequence"],
+        "zoom punch": ["@keyframes zoomSequence", "animation:shakeSequence 12s linear both,zoomSequence 12s linear both"],
         "text slam": ["scale(3)", "blur(20px)", "cubic-bezier(.2,1.4,.4,1)", "@keyframes slam"],
         "RGB split": ["text-shadow:-3px 0 #ff2d2d,3px 0 #00d4ff"],
         "parallax depth": ["translateZ(-380px)", "translateZ(-140px)", "translateZ(35px)"],
