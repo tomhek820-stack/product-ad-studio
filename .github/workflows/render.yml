@@ -1,4 +1,4 @@
-name: Render MIZAJ COFFEE cinematic ad
+name: Render NOVA TECH 25-second cinematic video
 on:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ permissions:
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 concurrency:
-  group: mizaj-coffee-cinematic-render
+  group: nova-tech-cinematic-render
   cancel-in-progress: true
 jobs:
   render:
@@ -51,14 +51,14 @@ jobs:
         run: |
           npx --yes givemotion snapshot out/video.html --max 6 --sheet-only
           npx --yes givemotion check out/video.html
-      - name: Render 20-second vertical advertisement
+      - name: Render 25-second vertical NOVA TECH video
         run: npx --yes givemotion render out/video.html -o out/video.mp4 --quality high
       - name: Validate MP4
         run: |
           test -s out/video.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 out/video.mp4
           DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/video.mp4)
-          python -c "import sys; d=float(sys.argv[1]); assert 19.8 <= d <= 20.2, f'Expected 20 seconds, got {d}'" "$DURATION"
+          python -c "import sys; d=float(sys.argv[1]); assert 24.8 <= d <= 25.2, f'Expected 25 seconds, got {d}'" "$DURATION"
       - name: Commit rendered video and soundtrack
         run: |
           git config user.name "github-actions[bot]"
@@ -67,7 +67,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Generated outputs are unchanged."
           else
-            git commit -m "Render MIZAJ COFFEE 20-second cinematic ad"
+            git commit -m "Render NOVA TECH 25-second cinematic video"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
@@ -75,7 +75,7 @@ jobs:
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mizaj-coffee-cinematic-review
+          name: nova-tech-cinematic-review
           path: |
             out/video.mp4
             out/video.html
