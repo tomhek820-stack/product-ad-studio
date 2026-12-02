@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-width="1080" data-height="1920" data-fps="30" data-duration="20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIZAJ COFFEE — A warmer moment</title>
+<style>
+:root{--espresso:#1b0e09;--roast:#351b12;--coffee:#60351f;--caramel:#c8874b;--gold:#e8bd82;--cream:#f8ead4;--muted:#c8a98a}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--espresso);color:var(--cream);font-family:"Playfair Display",Georgia,serif}
+body{position:relative}
+.scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#70452b 0%,#3b2116 42%,#1b0e09 100%)}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 35%,rgba(0,0,0,.58) 100%);pointer-events:none;z-index:20}
+.scene:after{content:"";position:absolute;inset:-15%;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.eyebrow{position:absolute;top:150px;left:0;width:100%;text-align:center;font:600 25px/1.2 Inter,sans-serif;letter-spacing:.42em;color:var(--gold)}
+.headline{position:absolute;left:70px;right:70px;top:255px;margin:0;text-align:center;font-size:91px;line-height:1.02;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.headline .gold{color:var(--gold);font-style:italic}
+.subline{position:absolute;left:90px;right:90px;top:490px;text-align:center;font:500 29px/1.5 Inter,sans-serif;letter-spacing:.06em;color:#ead7bd}
+.halo{position:absolute;width:930px;height:930px;left:75px;top:610px;border-radius:50%;background:radial-gradient(circle,rgba(232,166,100,.32),rgba(198,123,66,.12) 42%,transparent 70%);filter:blur(25px)}
+.floor{position:absolute;left:130px;top:1390px;width:820px;height:170px;border-radius:50%;background:rgba(8,4,2,.65);filter:blur(38px)}
+.cup{position:absolute;left:300px;top:870px;width:480px;height:475px;filter:drop-shadow(0 45px 36px rgba(0,0,0,.55))}
+.cup .body{position:absolute;left:28px;top:80px;width:365px;height:310px;border-radius:35px 35px 110px 110px;background:linear-gradient(105deg,#f5e5c9 0%,#d5b996 42%,#fff1d8 73%,#b99570 100%);box-shadow:inset 14px 0 20px rgba(255,255,255,.5),inset -18px -5px 25px rgba(77,42,22,.2)}
+.cup .rim{position:absolute;left:28px;top:55px;width:365px;height:82px;border-radius:50%;background:linear-gradient(180deg,#fff5e3,#d5b995 65%,#6b3d25 67%,#32190f 100%);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.cup .coffee{position:absolute;left:53px;top:69px;width:315px;height:52px;border-radius:50%;background:radial-gradient(ellipse at 48% 36%,#b9793f 0%,#6c351d 52%,#2b120b 100%);box-shadow:inset 0 5px 9px rgba(255,220,165,.35)}
+.cup .handle{position:absolute;left:340px;top:125px;width:180px;height:185px;border:34px solid #e7d2b5;border-left-color:#b99a79;border-radius:50%;z-index:-1;box-shadow:8px 8px 18px rgba(0,0,0,.25)}
+.cup .band{position:absolute;left:93px;top:205px;width:235px;text-align:center;color:#56301c;font:700 34px/1 Inter,sans-serif;letter-spacing:.12em}
+.cup .band small{display:block;margin-top:10px;font:600 13px/1.4 Inter,sans-serif;letter-spacing:.24em;color:#8c5c39}
+.steam{position:absolute;left:390px;top:740px;width:300px;height:230px;z-index:3}
+.steam i{position:absolute;bottom:0;width:58px;height:190px;border-left:5px solid rgba(255,235,208,.65);border-radius:50%;filter:blur(3px);animation:steam 3s ease-in-out infinite}
+.steam i:nth-child(1){left:35px;transform:rotate(12deg);animation-delay:-.8s}
+.steam i:nth-child(2){left:125px;height:220px;transform:rotate(-8deg);animation-delay:-1.7s}
+.steam i:nth-child(3){left:210px;height:165px;transform:rotate(9deg);animation-delay:-.3s}
+@keyframes steam{0%,100%{translate:0 15px;opacity:.2;scale:.9 1}50%{translate:18px -25px;opacity:.8;scale:1.12 1.05}}
+.bean{position:absolute;width:62px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9a6037,#3a1b10 65%,#1d0d08);box-shadow:inset 4px 3px 7px rgba(255,204,145,.25),0 14px 25px rgba(0,0,0,.25)}
+.bean:after{content:"";position:absolute;left:28px;top:3px;width:7px;height:36px;border-left:3px solid rgba(232,184,132,.7);border-radius:50%;transform:rotate(15deg)}
+.b1{left:100px;top:790px}.b2{right:110px;top:1040px;scale:.8}.b3{left:170px;top:1350px;scale:1.1}.b4{right:150px;top:1430px;scale:.65}
+.product{position:absolute;left:260px;top:590px;width:560px;height:900px;filter:drop-shadow(0 55px 45px rgba(0,0,0,.55))}
+.pack{position:absolute;left:70px;top:70px;width:420px;height:760px;border-radius:30px 30px 48px 48px;background:linear-gradient(100deg,#28140e 0%,#56301d 24%,#32190f 62%,#1b0d08 100%);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);box-shadow:inset 18px 0 25px rgba(255,215,170,.1),inset -16px 0 28px rgba(0,0,0,.35)}
+.pack:before{content:"";position:absolute;left:0;right:0;top:0;height:95px;background:linear-gradient(180deg,#9b623a,#5d351f);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.pack:after{content:"";position:absolute;left:0;right:0;top:104px;height:2px;background:rgba(236,189,132,.6)}
+.pack-label{position:absolute;left:110px;top:300px;width:340px;height:330px;padding:54px 20px 25px;text-align:center;background:linear-gradient(145deg,#f8e8cc,#d7b88e);color:#432417;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+.pack-label .seal{margin:0 auto 22px;width:58px;height:58px;border:2px solid #9d6b42;border-radius:50%;display:grid;place-items:center;font:26px Georgia,serif}
+.pack-label strong{display:block;font:700 52px/1 Inter,sans-serif;letter-spacing:.04em}
+.pack-label span{display:block;margin-top:13px;font:700 17px/1.4 Inter,sans-serif;letter-spacing:.3em;color:#95633f}
+.pack-label em{display:block;margin-top:32px;padding-top:18px;border-top:1px solid #b78c61;font:italic 22px Georgia,serif}
+.pack-base{position:absolute;left:92px;bottom:30px;width:375px;height:35px;border-radius:50%;background:rgba(10,5,3,.55);filter:blur(17px)}
+.ribbon{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(115deg,transparent 35%,rgba(255,232,196,.22) 48%,transparent 60%);transform:translateX(-120%)}
+.kicker{position:absolute;left:0;right:0;top:1570px;text-align:center;font:600 24px Inter,sans-serif;letter-spacing:.32em;color:var(--gold)}
+.footerline{position:absolute;left:150px;right:150px;top:1660px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,189,130,.65),transparent)}
+.brand{position:absolute;left:0;right:0;top:1190px;text-align:center;font:700 108px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 8px 38px rgba(0,0,0,.45)}
+.tagline{position:absolute;left:90px;right:90px;top:1345px;text-align:center;font:italic 39px Georgia,serif;color:var(--gold)}
+.cta{position:absolute;left:245px;top:1495px;width:590px;height:94px;border:2px solid rgba(232,189,130,.85);border-radius:50px;display:grid;place-items:center;font:600 24px Inter,sans-serif;letter-spacing:.2em;color:var(--cream)}
+.micro{position:absolute;left:0;right:0;top:1740px;text-align:center;font:500 19px Inter,sans-serif;letter-spacing:.34em;color:#c8a98a}
+.vignette{position:absolute;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,5,3,.5) 100%)}
+#s1{background:radial-gradient(ellipse at 50% 45%,#795033 0%,#412417 48%,#190c07 100%)}
+#s2{background:radial-gradient(ellipse at 50% 50%,#8a5832 0%,#452719 48%,#1b0d08 100%)}
+#s3{background:radial-gradient(ellipse at 50% 48%,#70442b 0%,#351b12 50%,#170b07 100%)}
+#s4{background:radial-gradient(ellipse at 50% 38%,#87552f 0%,#3d2115 52%,#160a06 100%)}
+#s2 .headline{top:260px;font-size:88px}
+#s2 .subline{top:475px}
+#s3 .eyebrow{top:170px}
+#s3 .headline{top:260px}
+#s3 .product{top:570px}
+#s4 .halo{top:360px}
+#s4 .product{top:280px;scale:.72}
+#s4 .brand{top:1140px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section class="scene" id="s1" data-start="0" data-duration="5.7">
+  <div class="halo"></div><div class="eyebrow">THE ART OF SLOWING DOWN</div>
+  <h1 class="headline" id="h1">MAKE SPACE<br>FOR A <span class="gold">WARMER</span><br>MOMENT.</h1>
+  <p class="subline" id="sub1">A beautiful pause begins with the first sip.</p>
+  <div class="steam"><i></i><i></i><i></i></div>
+  <div class="cup"><div class="handle"></div><div class="body"></div><div class="rim"></div><div class="coffee"></div><div class="band">MIZAJ<small>COFFEE</small></div></div>
+  <div class="floor"></div><i class="bean b1"></i><i class="bean b2"></i><i class="bean b3"></i><i class="bean b4"></i><div class="vignette"></div>
+</section>
+<section class="scene" id="s2" data-start="5" data-duration="5.7" data-transition="morph 0.7">
+  <div class="halo"></div><div class="eyebrow">CRAFTED FOR YOUR SENSES</div>
+  <h2 class="headline" id="h2">RICH IN AROMA.<br><span class="gold">SMOOTH</span> IN EVERY SIP.</h2>
+  <p class="subline" id="sub2">Deep roasted character. A mellow caramel finish.</p>
+  <div class="cup" style="top:850px;scale:1.12"><div class="handle"></div><div class="body"></div><div class="rim"></div><div class="coffee"></div><div class="band">MIZAJ<small>COFFEE</small></div></div>
+  <div class="steam"><i></i><i></i><i></i></div>
+  <i class="bean b1"></i><i class="bean b2"></i><i class="bean b3"></i><i class="bean b4"></i>
+  <div class="kicker">AROMA  •  BALANCE  •  COMFORT</div><div class="vignette"></div>
+</section>
+<section class="scene" id="s3" data-start="10" data-duration="5.7" data-transition="morph 0.7">
+  <div class="halo"></div><div class="eyebrow">A LITTLE MORE YOU, EVERY DAY</div>
+  <h2 class="headline" id="h3">MEET YOUR NEW<br><span class="gold">DAILY RITUAL.</span></h2>
+  <p class="subline" id="sub3">Bring the café warmth into your own moment.</p>
+  <div class="product"><div class="pack"></div><div class="pack-label"><div class="seal">M</div><strong>MIZAJ</strong><span>COFFEE</span><em>Arabica · Roasted with care</em></div><div class="pack-base"></div><div class="ribbon"></div></div>
+  <i class="bean b1"></i><i class="bean b2"></i><i class="bean b3"></i><i class="bean b4"></i>
+  <div class="kicker">A WARM CUP. A CLEARER MOMENT.</div><div class="vignette"></div>
+</section>
+<section class="scene" id="s4" data-start="15" data-duration="5" data-transition="morph 0.7">
+  <div class="halo"></div>
+  <div class="product"><div class="pack"></div><div class="pack-label"><div class="seal">M</div><strong>MIZAJ</strong><span>COFFEE</span><em>Arabica · Roasted with care</em></div><div class="pack-base"></div><div class="ribbon"></div></div>
+  <div class="brand" id="brand">MIZAJ COFFEE</div>
+  <div class="tagline" id="tagline">Wake up to a warmer moment.</div>
+  <div class="cta">SAVOR THE MOMENT</div><div class="footerline"></div>
+  <div class="micro">MIZAJ  •  YOUR DAILY COFFEE RITUAL</div><div class="vignette"></div>
+</section>
+<audio src="assets/coffee-ambience.wav" data-volume="0.48" data-fade-in="1.2" data-fade-out="2" loop></audio>
+<script>
+const tl1=gm.timeline('#s1');
+tl1.from('#h1',{y:90,opacity:0,filter:'blur(12px)',duration:1.05,ease:'expo.out'},.25)
+   .from('#sub1',{y:35,opacity:0,duration:.75,ease:'power3.out'},1.05)
+   .from('.cup',{y:180,scale:.82,opacity:0,filter:'blur(8px)',duration:1.15,ease:'back.out(1.35)'},1.15)
+   .to('.cup',{y:-18,rotate:-1.2,duration:3.5,ease:'sine.inOut'},2.3)
+   .to('.halo',{scale:1.12,opacity:.9,duration:4.5,ease:'sine.inOut'},0)
+   .from('.bean',{y:80,opacity:0,rotate:-35,stagger:.12,duration:.9,ease:'back.out(1.5)'},1.8);
+const tl2=gm.timeline('#s2');
+tl2.from('#h2',{y:90,opacity:0,filter:'blur(10px)',duration:.9,ease:'expo.out'},.25)
+   .from('#sub2',{y:30,opacity:0,duration:.7},.95)
+   .from('#s2 .cup',{y:140,scale:.85,opacity:0,duration:1.05,ease:'back.out(1.3)'},1.1)
+   .to('#s2 .cup',{y:-22,rotate:1.5,duration:3.8,ease:'sine.inOut'},2.1)
+   .from('#s2 .bean',{scale:0,opacity:0,rotate:70,stagger:.13,duration:.75,ease:'back.out(1.6)'},1.4)
+   .to('#s2 .halo',{scale:1.15,x:35,duration:5,ease:'sine.inOut'},0);
+const tl3=gm.timeline('#s3');
+tl3.from('#h3',{y:90,opacity:0,filter:'blur(12px)',duration:.95,ease:'expo.out'},.25)
+   .from('#sub3',{y:30,opacity:0,duration:.7},1)
+   .from('#s3 .product',{y:190,scale:.86,opacity:0,filter:'blur(10px)',duration:1.15,ease:'back.out(1.25)'},1.2)
+   .from('#s3 .pack-label',{scale:.88,opacity:0,duration:.8,ease:'power3.out'},1.75)
+   .to('#s3 .ribbon',{x:'220%',duration:1.4,ease:'sine.inOut'},2.4)
+   .to('#s3 .product',{y:-20,rotate:-1,duration:3.5,ease:'sine.inOut'},2);
+const tl4=gm.timeline('#s4');
+tl4.from('#s4 .product',{y:130,scale:.82,opacity:0,duration:1.05,ease:'back.out(1.2')},.15)
+   .from('#brand',{y:65,opacity:0,filter:'blur(12px)',duration:.9,ease:'expo.out'},.65)
+   .from('#tagline',{y:25,opacity:0,duration:.7,ease:'power3.out'},1.2)
+   .from('.cta',{y:25,opacity:0,scale:.94,duration:.75,ease:'back.out(1.25)'},1.65)
+   .to('#s4 .ribbon',{x:'220%',duration:1.5,ease:'sine.inOut'},2.2)
+   .to('#s4 .halo',{scale:1.13,opacity:.9,duration:4.5,ease:'sine.inOut'},0)
+   .to('#brand',{scale:1.025,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:1},2.2);
+</script>
+</body>
+</html>
