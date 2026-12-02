@@ -54,7 +54,9 @@ jobs:
           npx --yes givemotion install
           npx --yes givemotion doctor
           npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
-          echo "Target beat grid: 150 BPM, 0.4 seconds per beat"
+          BPM=$(grep -Eo 'tempo: [0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $2}')
+          echo "Detected BPM: $BPM"
+          python -c "import sys; b=float(sys.argv[1]); assert 145 <= b <= 155, f'Expected 150 BPM, detected {b}'" "$BPM"
       - name: Mix click and whoosh SFX on impact frames
         run: |
           set -euo pipefail
@@ -73,7 +75,7 @@ jobs:
           npx --yes givemotion check out/video.html
       - name: Render 12-second vertical master
         run: |
-          npx --yes givemotion render out/video.html -o /tmp/neura-render.mp4 --quality high
+          npx --yes givemotion render out/video.html -o /tmp/neura-render.mp4 --quality high --motion-blur auto
           test -s /tmp/neura-render.mp4
       - name: Encode TikTok and Reels deliverable
         run: |
