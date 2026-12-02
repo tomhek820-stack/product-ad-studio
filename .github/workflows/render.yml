@@ -61,7 +61,7 @@ jobs:
           ffmpeg -hide_banner -loglevel error -y \
             -i assets/current-music.mp3 \
             -i assets/sfx/click.mp3 -i assets/sfx/whoosh.mp3 \
-            -filter_complex "[0:a]volume=0.82[bg];[1:a]volume=1.0,adelay=1200|1200[c1];[1:a]volume=1.0,adelay=3200|3200[c2];[1:a]volume=1.0,adelay=6000|6000[c3];[1:a]volume=1.0,adelay=6800|6800[c4];[1:a]volume=1.0,adelay=7600|7600[c5];[1:a]volume=1.0,adelay=9200|9200[c6];[1:a]volume=1.0,adelay=10400|10400[c7];[2:a]volume=0.55,adelay=2800|2800[w1];[2:a]volume=0.55,adelay=5600|5600[w2];[2:a]volume=0.55,adelay=8800|8800[w3];[bg][c1][c2][c3][c4][c5][c6][c7][w1][w2][w3]amix=inputs=11:duration=first:dropout_transition=0,alimiter=limit=0.94[out]" \
+            -filter_complex "[0:a]volume=0.82[bg];[1:a]asplit=7[ck1][ck2][ck3][ck4][ck5][ck6][ck7];[2:a]asplit=3[wh1][wh2][wh3];[ck1]adelay=1200|1200[c1];[ck2]adelay=3200|3200[c2];[ck3]adelay=6000|6000[c3];[ck4]adelay=6800|6800[c4];[ck5]adelay=7600|7600[c5];[ck6]adelay=9200|9200[c6];[ck7]adelay=10400|10400[c7];[wh1]volume=0.55,adelay=2800|2800[w1];[wh2]volume=0.55,adelay=5600|5600[w2];[wh3]volume=0.55,adelay=8800|8800[w3];[bg][c1][c2][c3][c4][c5][c6][c7][w1][w2][w3]amix=inputs=11:duration=first:dropout_transition=0,alimiter=limit=0.94[out]" \
             -map "[out]" -t 12 -c:a libmp3lame -b:a 192k assets/neura-mix.mp3
           cp assets/neura-mix.mp3 out/assets/current-music.mp3
           test -s out/assets/current-music.mp3
