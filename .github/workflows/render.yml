@@ -70,7 +70,7 @@ jobs:
       - name: Validate HTML and capture snapshots
         run: |
           npx --yes givemotion check out/video.html
-          npx --yes givemotion snapshot out/video.html --max 12 --sheet-only
+          timeout 120s npx --yes givemotion snapshot out/video.html --max 8 --sheet-only
           test -d out/snapshots || true
           npx --yes givemotion check out/video.html
       - name: Render 12-second vertical master
