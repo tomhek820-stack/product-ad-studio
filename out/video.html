@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-width="1080" data-height="1920" data-fps="30" data-duration="20" data-bpm="120">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIZAJ COFFEE — A warmer moment</title>
+<style>
+:root{--espresso:#160b07;--roast:#32190f;--coffee:#57301c;--caramel:#bd7945;--amber:#e3b477;--cream:#f7ead5;--muted:#c9a987}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;color:var(--cream);font-family:Georgia,serif}
+body{position:relative;perspective:1400px;background:radial-gradient(ellipse at 50% 38%,#70452b 0%,#321a11 52%,var(--espresso) 100%)}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:99;opacity:.13;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#795033 0%,#412417 48%,#190c07 100%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:18;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 34%,rgba(0,0,0,.6) 100%)}
+.layer-back,.layer-mid,.layer-front{position:absolute;inset:0;transform-style:preserve-3d}
+.layer-back{transform:translateZ(-340px) scale(1.32);filter:blur(5px);opacity:.72}
+.layer-mid{transform:translateZ(-120px) scale(1.12);filter:blur(2px);opacity:.9}
+.layer-front{transform:translateZ(35px);transform-style:preserve-3d}
+.camera{animation:cameraPush 5s cubic-bezier(.22,.72,.22,1) both}
+@keyframes cameraPush{from{transform:translateZ(35px) scale(1) translateY(0)}to{transform:translateZ(35px) scale(1.075) translateY(-22px)}}
+.spring-in{animation:springIn 900ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes springIn{0%{opacity:0;transform:translateY(85px) translateZ(65px) scale(.84);filter:blur(9px)}65%{opacity:1;transform:translateY(-7px) translateZ(65px) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) translateZ(65px) scale(1)}}
+.eyebrow{position:absolute;top:145px;left:0;width:100%;text-align:center;font:600 24px Arial,sans-serif;letter-spacing:.42em;color:var(--amber)}
+.headline{position:absolute;left:64px;right:64px;top:260px;margin:0;text-align:center;font:600 91px/1.04 Georgia,serif;letter-spacing:-.035em;text-shadow:0 10px 40px rgba(0,0,0,.5);filter:drop-shadow(0 0 20px rgba(226,173,115,.16))}
+.gold{color:var(--amber);font-style:italic}
+.subline{position:absolute;left:85px;right:85px;top:495px;text-align:center;font:500 29px/1.5 Arial,sans-serif;letter-spacing:.04em;color:#ead7bd}
+.halo{position:absolute;width:940px;height:940px;left:70px;top:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,166,100,.36),rgba(198,123,66,.13) 43%,transparent 70%);filter:blur(28px);transform:translateZ(-40px)}
+.floor{position:absolute;left:130px;top:1390px;width:820px;height:170px;border-radius:50%;background:rgba(8,4,2,.7);filter:blur(38px);transform:translateZ(-100px)}
+.cup{position:absolute;left:300px;top:870px;width:480px;height:475px;filter:drop-shadow(0 45px 36px rgba(0,0,0,.58));transform:translateZ(75px)}
+.cup .body{position:absolute;left:28px;top:80px;width:365px;height:310px;border-radius:35px 35px 110px 110px;background:linear-gradient(105deg,#f5e5c9 0%,#d5b996 42%,#fff1d8 73%,#b99570 100%);box-shadow:inset 14px 0 20px rgba(255,255,255,.5),inset -18px -5px 25px rgba(77,42,22,.2)}
+.cup .rim{position:absolute;left:28px;top:55px;width:365px;height:82px;border-radius:50%;background:linear-gradient(180deg,#fff5e3,#d5b995 65%,#6b3d25 67%,#32190f 100%);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.cup .coffee{position:absolute;left:53px;top:69px;width:315px;height:52px;border-radius:50%;background:radial-gradient(ellipse at 48% 36%,#b9793f 0%,#6c351d 52%,#2b120b 100%);box-shadow:inset 0 5px 9px rgba(255,220,165,.35)}
+.cup .handle{position:absolute;left:340px;top:125px;width:180px;height:185px;border:34px solid #e7d2b5;border-left-color:#b99a79;border-radius:50%;z-index:-1;box-shadow:8px 8px 18px rgba(0,0,0,.25)}
+.cup .band{position:absolute;left:93px;top:205px;width:235px;text-align:center;color:#56301c;font:700 34px Arial,sans-serif;letter-spacing:.12em}
+.cup .band small{display:block;margin-top:10px;font:600 13px Arial,sans-serif;letter-spacing:.24em;color:#8c5c39}
+.steam{position:absolute;left:390px;top:740px;width:300px;height:230px;z-index:3;transform:translateZ(100px)}
+.steam i{position:absolute;bottom:0;width:58px;height:190px;border-left:5px solid rgba(255,235,208,.65);border-radius:50%;filter:blur(3px);animation:steam 3s ease-in-out infinite}
+.steam i:nth-child(1){left:35px;transform:rotate(12deg);animation-delay:-.8s}.steam i:nth-child(2){left:125px;height:220px;transform:rotate(-8deg);animation-delay:-1.7s}.steam i:nth-child(3){left:210px;height:165px;transform:rotate(9deg);animation-delay:-.3s}
+@keyframes steam{0%,100%{translate:0 15px;opacity:.2;scale:.9 1}50%{translate:18px -25px;opacity:.8;scale:1.12 1.05}}
+.bean{position:absolute;width:62px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9a6037,#3a1b10 65%,#1d0d08);box-shadow:inset 4px 3px 7px rgba(255,204,145,.25),0 14px 25px rgba(0,0,0,.25);transform:translateZ(125px)}
+.bean:after{content:"";position:absolute;left:28px;top:3px;width:7px;height:36px;border-left:3px solid rgba(232,184,132,.7);border-radius:50%;transform:rotate(15deg)}
+.b1{left:100px;top:790px}.b2{right:110px;top:1040px;scale:.8}.b3{left:170px;top:1350px;scale:1.1}.b4{right:150px;top:1430px;scale:.65}
+.product{position:absolute;left:260px;top:580px;width:560px;height:900px;filter:drop-shadow(0 55px 45px rgba(0,0,0,.58));transform:translateZ(95px)}
+.pack{position:absolute;left:70px;top:70px;width:420px;height:760px;border-radius:30px 30px 48px 48px;background:linear-gradient(100deg,#28140e 0%,#56301d 24%,#32190f 62%,#1b0d08 100%);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);box-shadow:inset 18px 0 25px rgba(255,215,170,.1),inset -16px 0 28px rgba(0,0,0,.35)}
+.pack:before{content:"";position:absolute;left:0;right:0;top:0;height:95px;background:linear-gradient(180deg,#9b623a,#5d351f);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.pack:after{content:"";position:absolute;left:0;right:0;top:104px;height:2px;background:rgba(236,189,132,.6)}
+.pack-label{position:absolute;left:110px;top:300px;width:340px;height:330px;padding:54px 20px 25px;text-align:center;background:linear-gradient(145deg,#f8e8cc,#d7b88e);color:#432417;box-shadow:0 18px 30px rgba(0,0,0,.25);transform:translateZ(45px)}
+.seal{margin:0 auto 22px;width:58px;height:58px;border:2px solid #9d6b42;border-radius:50%;display:grid;place-items:center;font:26px Georgia,serif}
+.pack-label strong{display:block;font:700 52px Arial,sans-serif;letter-spacing:.04em}.pack-label span{display:block;margin-top:13px;font:700 17px Arial,sans-serif;letter-spacing:.3em;color:#95633f}
+.pack-label em{display:block;margin-top:32px;padding-top:18px;border-top:1px solid #b78c61;font:italic 22px Georgia,serif}
+.pack-base{position:absolute;left:92px;bottom:30px;width:375px;height:35px;border-radius:50%;background:rgba(10,5,3,.55);filter:blur(17px)}
+.ribbon{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(115deg,transparent 35%,rgba(255,232,196,.22) 48%,transparent 60%);transform:translateX(-120%)}
+.kicker{position:absolute;left:0;right:0;top:1570px;text-align:center;font:600 24px Arial,sans-serif;letter-spacing:.28em;color:var(--amber)}
+.brand{position:absolute;left:0;right:0;top:1190px;text-align:center;font:700 100px Arial,sans-serif;letter-spacing:.055em;color:var(--cream);text-shadow:0 8px 38px rgba(0,0,0,.45),0 0 34px rgba(227,180,119,.22);transform:translateZ(110px)}
+.tagline{position:absolute;left:90px;right:90px;top:1345px;text-align:center;font:italic 39px Georgia,serif;color:var(--amber)}
+.cta{position:absolute;left:245px;top:1495px;width:590px;height:94px;border:2px solid rgba(232,189,130,.85);border-radius:50px;display:grid;place-items:center;font:600 24px Arial,sans-serif;letter-spacing:.2em;color:var(--cream);box-shadow:0 0 36px rgba(206,145,83,.18),inset 0 1px 0 rgba(255,255,255,.2)}
+.micro{position:absolute;left:0;right:0;top:1740px;text-align:center;font:500 19px Arial,sans-serif;letter-spacing:.34em;color:#c8a98a}
+.vignette{position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,5,3,.48) 100%)}
+#s2{background:radial-gradient(ellipse at 50% 50%,#875431 0%,#452719 48%,#1b0d08 100%)}
+#s3{background:radial-gradient(ellipse at 50% 48%,#70442b 0%,#351b12 50%,#170b07 100%)}
+#s4{background:radial-gradient(ellipse at 50% 38%,#87552f 0%,#3d2115 52%,#160a06 100%)}
+#s2 .headline{top:255px;font-size:86px}#s2 .subline{top:470px}#s3 .product{top:565px}#s4 .product{top:245px;scale:.72}#s4 .brand{top:1135px}
+.transition-mask{position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,220,177,.18) 50%,transparent 80%);clip-path:inset(0 100% 0 0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<section class="scene" id="s1" data-start="0" data-duration="5" data-transition="morph 0.8">
+ <div class="layer-back"><div class="halo"></div><div class="floor"></div><i class="bean b1"></i><i class="bean b2"></i></div>
+ <div class="layer-mid"><div class="steam"><i></i><i></i><i></i></div><i class="bean b3"></i><i class="bean b4"></i></div>
+ <div class="layer-front camera"><div class="eyebrow">THE ART OF SLOWING DOWN</div><h1 class="headline spring-in" id="h1">MAKE SPACE<br>FOR A <span class="gold">WARMER</span><br>MOMENT.</h1><p class="subline" id="sub1">A beautiful pause begins with the first sip.</p>
+ <div class="cup"><div class="handle"></div><div class="body"></div><div class="rim"></div><div class="coffee"></div><div class="band">MIZAJ<small>COFFEE</small></div></div><div class="vignette"></div></div>
+</section>
+<section class="scene" id="s2" data-start="5" data-duration="5" data-transition="morph 0.8">
+ <div class="layer-back"><div class="halo"></div><div class="floor"></div><i class="bean b1"></i><i class="bean b2"></i></div>
+ <div class="layer-mid"><div class="steam"><i></i><i></i><i></i></div><i class="bean b3"></i><i class="bean b4"></i></div>
+ <div class="layer-front camera"><div class="eyebrow">CRAFTED FOR YOUR SENSES</div><h2 class="headline spring-in" id="h2">RICH IN AROMA.<br><span class="gold">SMOOTH</span> IN EVERY SIP.</h2><p class="subline" id="sub2">Deep roasted character. A mellow caramel finish.</p>
+ <div class="cup" style="top:850px;transform:translateZ(90px) scale(1.12)"><div class="handle"></div><div class="body"></div><div class="rim"></div><div class="coffee"></div><div class="band">MIZAJ<small>COFFEE</small></div></div><div class="kicker">AROMA · BALANCE · COMFORT</div><div class="vignette"></div></div>
+</section>
+<section class="scene" id="s3" data-start="10" data-duration="5" data-transition="morph 0.8">
+ <div class="layer-back"><div class="halo"></div><div class="floor"></div><i class="bean b1"></i><i class="bean b2"></i></div>
+ <div class="layer-mid"><i class="bean b3"></i><i class="bean b4"></i><div class="light-leak"></div></div>
+ <div class="layer-front camera"><div class="eyebrow">A LITTLE MORE YOU, EVERY DAY</div><h2 class="headline spring-in" id="h3">MEET YOUR NEW<br><span class="gold">DAILY RITUAL.</span></h2><p class="subline" id="sub3">Bring the café warmth into your own moment.</p>
+ <div class="product"><div class="pack"></div><div class="pack-label"><div class="seal">M</div><strong>MIZAJ</strong><span>COFFEE</span><em>A moment, made warmer</em></div><div class="pack-base"></div><div class="ribbon"></div></div><div class="kicker">A WARM CUP. A CLEARER MOMENT.</div><div class="vignette"></div></div>
+</section>
+<section class="scene" id="s4" data-start="15" data-duration="5" data-transition="morph 0.8">
+ <div class="layer-back"><div class="halo"></div><div class="floor"></div><i class="bean b1"></i><i class="bean b2"></i></div>
+ <div class="layer-mid"><i class="bean b3"></i><i class="bean b4"></i><div class="steam"><i></i><i></i><i></i></div></div>
+ <div class="layer-front camera"><div class="product"><div class="pack"></div><div class="pack-label"><div class="seal">M</div><strong>MIZAJ</strong><span>COFFEE</span><em>A moment, made warmer</em></div><div class="pack-base"></div><div class="ribbon"></div></div>
+ <div class="brand spring-in" id="brand">MIZAJ COFFEE</div><div class="tagline" id="tagline">Wake up to a warmer moment.</div><div class="cta">SAVOR THE MOMENT</div><div class="micro">MIZAJ · YOUR DAILY COFFEE RITUAL</div><div class="vignette"></div></div>
+</section>
+<audio src="../assets/current-music.mp3" data-volume="0.38" data-fade-in="1.1" data-fade-out="1.6"></audio>
+<script>
+const t1=gm.timeline('#s1');
+t1.from('#h1',{y:100,opacity:0,filter:'blur(12px)',duration:1.0,ease:'back.out(1.25)'},.2)
+ .from('#sub1',{y:32,opacity:0,duration:.75,ease:'power3.out'},.95)
+ .from('#s1 .cup',{y:180,scale:.82,opacity:0,filter:'blur(9px)',duration:1.15,ease:'back.out(1.35)'},1.05)
+ .to('#s1 .cup',{y:-16,rotate:-1.1,duration:3.4,ease:'sine.inOut'},2.2)
+ .from('#s1 .bean',{y:75,opacity:0,rotate:-32,stagger:.12,duration:.9,ease:'back.out(1.5)'},1.4)
+ .to('#s1 .halo',{scale:1.13,opacity:.9,duration:4.5,ease:'sine.inOut'},0);
+const t2=gm.timeline('#s2');
+t2.from('#h2',{y:95,opacity:0,filter:'blur(11px)',duration:.95,ease:'back.out(1.2)'},.2)
+ .from('#sub2',{y:30,opacity:0,duration:.7},.9)
+ .from('#s2 .cup',{y:150,scale:.86,opacity:0,duration:1.05,ease:'back.out(1.3)'},1.05)
+ .to('#s2 .cup',{y:-22,rotate:1.3,duration:3.7,ease:'sine.inOut'},2.1)
+ .from('#s2 .bean',{scale:0,opacity:0,rotate:70,stagger:.12,duration:.75,ease:'back.out(1.6)'},1.35)
+ .to('#s2 .halo',{scale:1.14,x:28,duration:4.8,ease:'sine.inOut'},0);
+const t3=gm.timeline('#s3');
+t3.from('#h3',{y:90,opacity:0,filter:'blur(12px)',duration:.95,ease:'back.out(1.2)'},.2)
+ .from('#sub3',{y:30,opacity:0,duration:.7},.95)
+ .from('#s3 .product',{y:190,scale:.86,opacity:0,filter:'blur(10px)',duration:1.15,ease:'back.out(1.25)'},1.1)
+ .from('#s3 .pack-label',{scale:.88,opacity:0,duration:.8,ease:'power3.out'},1.7)
+ .to('#s3 .ribbon',{x:'220%',duration:1.35,ease:'sine.inOut'},2.35)
+ .to('#s3 .product',{y:-18,rotate:-.8,duration:3.5,ease:'sine.inOut'},2);
+const t4=gm.timeline('#s4');
+t4.from('#s4 .product',{y:130,scale:.82,opacity:0,duration:1.05,ease:'back.out(1.2)'},.1)
+ .from('#brand',{y:65,opacity:0,filter:'blur(12px)',duration:.9,ease:'back.out(1.2)'},.65)
+ .from('#tagline',{y:25,opacity:0,duration:.7,ease:'power3.out'},1.15)
+ .from('#s4 .cta',{y:25,opacity:0,scale:.94,duration:.75,ease:'back.out(1.25)'},1.6)
+ .to('#s4 .ribbon',{x:'220%',duration:1.4,ease:'sine.inOut'},2.15)
+ .to('#s4 .halo',{scale:1.13,opacity:.9,duration:4.5,ease:'sine.inOut'},0)
+ .to('#brand',{scale:1.025,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:1},2.1);
+</script></body></html>

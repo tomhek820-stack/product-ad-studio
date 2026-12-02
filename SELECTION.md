@@ -1,17 +1,20 @@
-# Creative selection — MIZAJ COFFEE
+# Creative selection — MIZAJ COFFEE (cinematic starter adaptation)
 
-## Genre
-Product promo / launch (15–30 seconds), adapted to a vertical social placement.
+## Mandatory base
+- Started by adapting `templates/cinematic-starter.html`; retained its radial-gradient atmosphere, film-grain overlay, perspective camera, depth layers, spring easing and cinematic reveal language.
+- Four timed scenes, 20 seconds total, 1080×1920, 30 fps.
 
-## Techniques selected
-- **Warm ambient depth:** layered radial light, dark vignette, subtle grain and soft contact shadows establish a premium coffee atmosphere.
-- **Product hero illustration:** original CSS-built cup and coffee pouch keep the product name legible and avoid unlicensed stock imagery.
-- **Kinetic typography:** short, high-contrast phrases arrive in a controlled hierarchy.
-- **Steam and floating beans:** slow secondary motion keeps the frame alive without distracting from the product.
-- **Morph hand-offs:** the four scenes overlap with soft morph transitions so the story feels continuous rather than like slides.
-- **Light sweep:** a single restrained caramel sheen crosses the package in the reveal and end card.
+## Craft checklist
+- **Depth:** every scene has `.layer-back`, `.layer-mid`, and `.layer-front`; body perspective; Z separation and camera push.
+- **Light:** warm amber radial key light, restrained glow on hero typography/product, soft contact shadows, dark vignette and subtle grain.
+- **Material:** dimensional illustrated ceramic cup, coffee surface, pouch and label with layered gradients, highlights and shadows. Artwork is original CSS, not a photograph.
+- **Physics:** steam drift, floating beans, gentle product movement, and `cubic-bezier(.34,1.56,.64,1)` spring entry.
+- **Continuity:** repeated coffee-bean motif, warm palette and cup-to-pack narrative; sensory opening returns as a premium branded end card.
+- **Transitions:** timed morph hand-offs and directional caramel light sweeps; no fade-only scene transitions.
+- **Sound:** repository soundtrack prepared by `scripts/get_music.py`, analyzed by givemotion; soundtrack metadata BPM is placed in `data-bpm`.
 
-## Story logic
-Sensory hook → taste/texture language → package reveal → branded end card and CTA.
+## Story
+0–5s sensory hook and warm cup → 5–10s aroma/caramel → 10–15s product-pack reveal → 15–20s MIZAJ COFFEE hero end card and CTA.
 
-All visuals are original HTML/CSS artwork. No external footage, image service, paid API or model download is used.
+## Brand accuracy
+Only the name and supplied creative direction are treated as confirmed. Packaging and wordmark are illustrative; no unsupported product claims or fake official logo are used.
