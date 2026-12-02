@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: tidyflow-seamless-loop
+  group: product-ad-studio-impact-drop
   cancel-in-progress: true
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
