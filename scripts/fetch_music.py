@@ -36,7 +36,7 @@ def download(url:str, source:str)->bool:
         if not (signature.startswith(b"ID3") or signature[:2] in (b"\xff\xfb",b"\xff\xf3",b"\xff\xf2") or signature==b"RIFF" or signature==b"OggS" or signature==b"fLaC"):
             raise ValueError("Downloaded data does not look like a supported audio file")
         tmp.replace(OUT)
-        meta={"source":source,"url":url,"bpm":float(os.getenv("MUSIC_BPM","120")),"license_note":os.getenv("MUSIC_LICENSE_NOTE","Verify the source license and attribution requirements before public distribution.")}
+        meta={"source":source,"url":url,"bpm":float(os.getenv("MUSIC_BPM","120")),"license_note":os.getenv("MUSIC_LICENSE_NOTE") or ("CC0 1.0 Universal — public domain dedication; no attribution required." if "CC0" in source else "Verify the source license and attribution requirements before public distribution.")}
         (ROOT/"assets/music-meta.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
         print(f"Downloaded background music from {source} ({total} bytes)")
         return True
@@ -47,6 +47,15 @@ def download(url:str, source:str)->bool:
 # A public direct-download URL from a free library can be provided without an API key.
 direct=os.getenv("MUSIC_URL","").strip()
 if direct and download(direct,os.getenv("MUSIC_SOURCE","configured free music library")):
+    raise SystemExit(0)
+
+# Default to an independently released CC0 track suited to technical explainers.
+# The source repository documents CC0 1.0 for every track; givemotion analyzes its actual BPM below.
+cc0_url="https://raw.githubusercontent.com/uncle-sheepsky/duru-ai-cc0-bgm/main/mp3/duru-ai-ep2-music.mp3"
+if download(cc0_url,"DURU-AI CC0 BGM library"):
+    meta=json.loads((ROOT/"assets/music-meta.json").read_text(encoding="utf-8"))
+    meta.update({"license":"CC0 1.0 Universal","license_url":"https://github.com/uncle-sheepsky/duru-ai-cc0-bgm/blob/main/LICENSE","artist":"DURU-AI","title":"DURU-AI EP2 Music"})
+    (ROOT/"assets/music-meta.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding="utf-8")
     raise SystemExit(0)
 
 # Free Music Archive's API requires a user API key; this branch is optional.
