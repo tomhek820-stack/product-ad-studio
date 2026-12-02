@@ -1,46 +1,91 @@
-name: Render Coffee Ad
+name: Render MIZAJ COFFEE Ad
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "out/video.mp4"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: coffee-ad-render
-  cancel-in-progress: true
+  group: mizaj-coffee-render
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
-      - name: Set up Python
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python (ambient audio generator)
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-          cache: pip
-      - name: Install renderer dependency
-        run: python -m pip install -r requirements.txt
+          python-version: "3.12"
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -version
-      - name: Render 20-second MP4
-        run: python render_ad.py --output output/mizaj-coffee-ad.mp4
-      - name: Validate output
+
+      - name: Generate original ambient soundtrack
+        run: python scripts/create_audio.py
+
+      - name: Install givemotion browser runtime
+        run: npx --yes givemotion install
+
+      - name: Check givemotion environment
+        run: npx --yes givemotion doctor
+
+      - name: Validate composition
+        run: npx --yes givemotion check video.html
+
+      - name: Create visual review frames
         run: |
-          test -s output/mizaj-coffee-ad.mp4
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/mizaj-coffee-ad.mp4
-      - name: Upload MP4
+          npx --yes givemotion snapshot video.html
+          npx --yes givemotion review video.html
+
+      - name: Render vertical MP4
+        run: npx --yes givemotion render video.html -o out/video.mp4 --quality high
+
+      - name: Validate final video
+        run: |
+          test -s out/video.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 out/video.mp4
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/video.mp4)
+          python -c "import sys; d=float(sys.argv[1]); assert 19.8 <= d <= 20.2, f'Expected 20 seconds, got {d}'" "$DURATION"
+
+      - name: Commit rendered MP4 to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/video.mp4
+          if git diff --cached --quiet; then
+            echo "Rendered video is unchanged."
+          else
+            git commit -m "Render MIZAJ COFFEE vertical ad"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload render and review pack
         uses: actions/upload-artifact@v4
         with:
-          name: mizaj-coffee-ad
-          path: output/mizaj-coffee-ad.mp4
-          if-no-files-found: error
+          name: mizaj-coffee-givemotion-review
+          path: |
+            out/video.mp4
+            snapshots/
+            review/
+          if-no-files-found: warn
           retention-days: 14
