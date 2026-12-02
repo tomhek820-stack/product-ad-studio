@@ -36,7 +36,7 @@ def download(url:str, source:str)->bool:
         if not (signature.startswith(b"ID3") or signature[:2] in (b"\xff\xfb",b"\xff\xf3",b"\xff\xf2") or signature==b"RIFF" or signature==b"OggS" or signature==b"fLaC"):
             raise ValueError("Downloaded data does not look like a supported audio file")
         tmp.replace(OUT)
-        meta={"source":source,"url":url,"bpm":float(os.getenv("MUSIC_BPM","120")),"license_note":os.getenv("MUSIC_LICENSE_NOTE") or ("CC0 1.0 Universal — public domain dedication; no attribution required." if "CC0" in source else "Verify the source license and attribution requirements before public distribution.")}
+        meta={"source":source,"url":url,"bpm":float(os.getenv("MUSIC_BPM") or "120"),"license_note":os.getenv("MUSIC_LICENSE_NOTE") or ("CC0 1.0 Universal — public domain dedication; no attribution required." if "CC0" in source else "Verify the source license and attribution requirements before public distribution.")}
         (ROOT/"assets/music-meta.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
         print(f"Downloaded background music from {source} ({total} bytes)")
         return True
