@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v7
+  group: mirror-ultra-video-v8
   cancel-in-progress: false
 jobs:
   render:
@@ -81,8 +81,10 @@ jobs:
         if: steps.phase.outputs.phase == 'preflight'
         run: |
           npx --yes givemotion review out/video.html
+          mkdir -p review
+          cp out/review/REVIEW.md review/REVIEW.md
           echo "===== FIRST REVIEW ====="
-          cat out/review/REVIEW.md | head -80
+          cat review/REVIEW.md | head -80
       - name: Require corrections documented
         if: steps.phase.outputs.phase == 'final'
         run: grep -q "أسوأ 5 مشاكل.*معالجة" SELECTION.md
@@ -94,8 +96,9 @@ jobs:
           echo "===== REVIEW PASS 1 ====="
           cat out/review/REVIEW.md | head -80
           npx --yes givemotion review out/video.html
+          cp out/review/REVIEW.md review/REVIEW.md
           echo "===== REVIEW PASS 2 ====="
-          cat out/review/REVIEW.md | head -80
+          cat review/REVIEW.md | head -80
       - name: Render and encode final
         if: env.VIDEO_PHASE == 'final'
         run: |
@@ -118,7 +121,7 @@ jobs:
       - name: Print final review and file size
         if: steps.phase.outputs.phase == 'final'
         run: |
-          echo "===== cat out/review/REVIEW.md | head -40 ====="
+          echo "===== cat review/REVIEW.md | head -40 ====="
           cat out/review/REVIEW.md | head -40
           echo "===== ls -lh out/video.mp4 ====="
           ls -lh out/video.mp4
@@ -127,7 +130,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt out/review/REVIEW.md out/review/REVIEW-first-final.md review/first-frame.png
+          git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt out/review/REVIEW.md out/review/REVIEW-first-final.md review/REVIEW.md review/first-frame.png
           git add assets/brands/mirror.md SELECTION.md out/brief.md
           git diff --cached --check
           git commit -m "Render MIRROR 20-second Ultramotion explainer" || echo "No generated changes"
