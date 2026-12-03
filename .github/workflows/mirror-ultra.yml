@@ -90,7 +90,7 @@ jobs:
         if: steps.phase.outputs.phase == 'final'
         run: grep -q "FIRST_REVIEW_FIXES_APPLIED" SELECTION.md
       - name: Second and third review passes
-        if: env.VIDEO_PHASE == 'final'
+        if: steps.phase.outputs.phase == 'final'
         run: |
           npx --yes givemotion review out/video.html
           cp out/review/REVIEW.md out/review/REVIEW-first-final.md
@@ -101,7 +101,7 @@ jobs:
           echo "===== REVIEW PASS 2 ====="
           cat review/REVIEW.md | head -80
       - name: Render and encode final
-        if: env.VIDEO_PHASE == 'final'
+        if: steps.phase.outputs.phase == 'final'
         run: |
           npx --yes givemotion render out/video.html -o /tmp/mirror-master.mp4
           ffmpeg -hide_banner -y -i /tmp/mirror-master.mp4 -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.1 -an -movflags +faststart /tmp/mirror-video-noaudio.mp4
@@ -127,7 +127,7 @@ jobs:
           echo "===== ls -lh out/video.mp4 ====="
           ls -lh out/video.mp4
       - name: Commit deliverables to video branch only
-        if: env.VIDEO_PHASE == 'final'
+        if: steps.phase.outputs.phase == 'final'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
