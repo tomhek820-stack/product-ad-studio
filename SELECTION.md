@@ -85,3 +85,10 @@ First-pass scores (harsh scale, 10 = portfolio-ready):
 | Errors | 5 | 15 missing-glyph warnings and empty transition/end frames |
 
 The second review must confirm that missing-glyph warnings and empty frames are gone before the final render is enabled.
+
+## First review — pass 2 (after font, brief and cross-wipe corrections)
+- Result: 0 blocking errors, 3 warnings.
+- Remaining warnings: two subtitle overlaps and one English tag overlap during the first two cross-wipes (3.93–4.27s and 4.00–4.20s; 8.73–9.07s).
+- Fix: delay each incoming scene's subtitle and tag until its cross-wipe completes, using a spring + clip-path reveal rather than a fade.
+- The previous missing-glyph warnings, text-covered warnings, unsafe-zone brand warning, blank transition intervals and blank 20.0s end frame are no longer reported in this pass.
+- The brief is now present at `out/brief.md`, and the review includes `beats.png`.
