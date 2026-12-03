@@ -101,6 +101,7 @@ jobs:
           mkdir -p review
           cp out/review/REVIEW.md review/REVIEW.md
           if [ -f review/first-review-findings.md ]; then cat review/first-review-findings.md >> review/REVIEW.md; fi
+          if [ -f review/second-review-findings.md ]; then cat review/second-review-findings.md >> review/REVIEW.md; fi
           cat review/REVIEW.md
           cp review/REVIEW.md review/NEURA-review-current.md
       - name: Decide whether manual fixes are pending
