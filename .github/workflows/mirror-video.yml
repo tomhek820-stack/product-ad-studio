@@ -89,7 +89,8 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add out/video.html out/video.mp4 out/video-metadata.json out/assets/current-music.mp3 assets/current-music.mp3 assets/mirror-music-analysis.txt assets/brands/mirror.md SELECTION.md scripts/validate_mixed_video.py .github/workflows/mirror-video.yml
+          git add out/video.html out/video-metadata.json assets/mirror-music-analysis.txt assets/brands/mirror.md SELECTION.md scripts/validate_mixed_video.py .github/workflows/mirror-video.yml
+          git add -f out/video.mp4 out/assets/current-music.mp3 assets/current-music.mp3
           git diff --cached --check
           if git diff --cached --quiet; then echo 'No generated changes'; exit 0; fi
           git commit -m 'Render MIRROR 28-second mixed styles video'
