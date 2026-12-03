@@ -86,8 +86,8 @@ jobs:
         run: |
           set -o pipefail
           npx --yes givemotion check out/video.html 2>&1 | tee /tmp/givemotion-check.log
-          ERRORS=$(grep -o '✖' /tmp/givemotion-check.log | wc -l | tr -d ' ')
-          WARNINGS=$(grep -o '⚠' /tmp/givemotion-check.log | wc -l | tr -d ' ')
+          ERRORS=$(( $(grep -o '✖' /tmp/givemotion-check.log || true) | wc -l | tr -d ' ' ))
+          WARNINGS=$(( $(grep -o '⚠' /tmp/givemotion-check.log || true) | wc -l | tr -d ' ' ))
           echo "CHECK_ERRORS=$ERRORS" >> "$GITHUB_ENV"
           echo "CHECK_WARNINGS=$WARNINGS" >> "$GITHUB_ENV"
           test "$ERRORS" -eq 0
