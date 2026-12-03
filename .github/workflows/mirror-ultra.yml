@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
-    paths: ["out/video.html","assets/brands/mirror.md","SELECTION.md",".github/workflows/mirror-ultra.yml"]
+    paths: ["out/video.html","out/brief.md","assets/brands/mirror.md","SELECTION.md",".github/workflows/mirror-ultra.yml"]
   workflow_dispatch:
     inputs:
       phase:
@@ -50,7 +50,7 @@ jobs:
       - name: Install FFmpeg from runner package cache
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+            sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-noto-core
           fi
           command -v ffmpeg
           ffmpeg -version
@@ -128,7 +128,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt out/review/REVIEW.md out/review/REVIEW-first-final.md review/first-frame.png
-          git add assets/brands/mirror.md SELECTION.md
+          git add assets/brands/mirror.md SELECTION.md out/brief.md
           git diff --cached --check
           git commit -m "Render MIRROR 20-second Ultramotion explainer" || echo "No generated changes"
           git push origin HEAD:video/mirror-ultra
@@ -139,6 +139,7 @@ jobs:
           path: |
             out/video.mp4
             out/video.html
+            out/brief.md
             out/video-metadata.json
             review/
             out/review/
