@@ -136,6 +136,10 @@ jobs:
       - name: Commit deliverables to video branch only
         if: steps.phase.outputs.phase == 'final'
         run: |
+          # Audio analysis temporarily adjusts the HTML BPM for rendering.
+          # Restore the tracked source before committing so this workflow's own
+          # generated HTML cannot retrigger the pull_request path filter.
+          git restore --source=HEAD -- out/video.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt out/review/REVIEW.md out/review/REVIEW-first-final.md review/REVIEW.md review/first-frame.png
