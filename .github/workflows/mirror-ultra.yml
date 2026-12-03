@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video
+  group: mirror-ultra-video-v2
   cancel-in-progress: false
 jobs:
   render:
