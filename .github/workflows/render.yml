@@ -39,9 +39,7 @@ jobs:
       - name: Install FFmpeg with bounded package retries
         run: |
           sudo timeout 300s apt-get update -o Acquire::Retries=3
-          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
-          sudo fc-cache -f
-          fc-match 'Noto Sans Arabic'
+          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
           ffprobe -version
           node --version
