@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v4
+  group: mirror-ultra-video-v5
   cancel-in-progress: false
 jobs:
   render:
@@ -47,8 +47,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify FFmpeg
+      - name: Install FFmpeg from runner package cache
         run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           command -v ffmpeg
           ffmpeg -version
       - name: Generate tech soundtrack
