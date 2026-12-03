@@ -47,13 +47,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg static binary
+      - name: Install FFmpeg and FFprobe static binaries
         run: |
-          npm install --no-save ffmpeg-static
+          npm install --no-save ffmpeg-static ffprobe-static
           mkdir -p "$HOME/.local/bin"
           ln -sf "$(node -e "process.stdout.write(require('ffmpeg-static'))")" "$HOME/.local/bin/ffmpeg"
+          ln -sf "$(node -e "process.stdout.write(require('ffprobe-static').path)")" "$HOME/.local/bin/ffprobe"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           ffmpeg -version
+          ffprobe -version
       - name: Generate tech soundtrack
         run: |
           python3 scripts/get_music.py tech
