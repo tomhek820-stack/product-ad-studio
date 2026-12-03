@@ -115,7 +115,7 @@ jobs:
           ffmpeg -hide_banner -y -i /tmp/mirror-video-noaudio.mp4 -i /tmp/mirror-audio.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -ar 48000 -t 20 -movflags +faststart out/video.mp4
           test -s out/video.mp4
           SIZE=$(stat -c%s out/video.mp4); echo "Final size: $SIZE bytes"; test "$SIZE" -lt 20000000
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json out/video.mp4 | tee out/video-metadata.json
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json out/video.mp4 | tee out/video-metadata.json
           python3 - <<'PY'
           import json
           d=json.load(open("out/video-metadata.json"))
