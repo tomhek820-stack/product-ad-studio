@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v5
+  group: mirror-ultra-video-v6
   cancel-in-progress: false
 jobs:
   render:
@@ -50,7 +50,7 @@ jobs:
       - name: Install FFmpeg from runner package cache
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get install -y --no-install-recommends ffmpeg
+            sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
           fi
           command -v ffmpeg
           ffmpeg -version
