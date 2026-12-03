@@ -118,6 +118,7 @@ jobs:
           path: |
             review/REVIEW.md
             review/NEURA-review-current.md
+            out/review/
             /tmp/doctor-final.log
             /tmp/givemotion-check.log
           if-no-files-found: warn
