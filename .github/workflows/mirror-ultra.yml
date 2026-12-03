@@ -3,6 +3,10 @@ on:
   push:
     branches: [video/mirror-ultra]
     paths: ["out/video.html","assets/brands/mirror.md","SELECTION.md",".github/workflows/mirror-ultra.yml"]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths: ["out/video.html","assets/brands/mirror.md","SELECTION.md",".github/workflows/mirror-ultra.yml"]
   workflow_dispatch:
     inputs:
       phase:
@@ -23,8 +27,19 @@ jobs:
     timeout-minutes: 45
     env:
       GIVEMOTION_CHROME_ARGS: "--no-sandbox"
-      VIDEO_PHASE: ${{ inputs.phase || 'preflight' }}
     steps:
+      - id: phase
+        name: Select review phase
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PHASE="${{ inputs.phase }}"
+          elif [ "${{ github.event.action }}" = "opened" ]; then
+            PHASE=preflight
+          else
+            PHASE=final
+          fi
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+          echo "Selected phase: $PHASE"
       - uses: actions/checkout@v4
         with:
           ref: video/mirror-ultra
@@ -64,13 +79,13 @@ jobs:
           npx --yes givemotion snapshot out/video.html --transitions
           npx --yes givemotion still out/video.html -t 0 -o review/first-frame.png
       - name: First review
-        if: env.VIDEO_PHASE == 'preflight'
+        if: steps.phase.outputs.phase == 'preflight'
         run: |
           npx --yes givemotion review out/video.html
           echo "===== FIRST REVIEW ====="
           cat review/REVIEW.md | head -80
       - name: Require corrections documented
-        if: env.VIDEO_PHASE == 'final'
+        if: steps.phase.outputs.phase == 'final'
         run: grep -q "أسوأ 5 مشاكل.*معالجة" SELECTION.md
       - name: Second and third review passes
         if: env.VIDEO_PHASE == 'final'
@@ -104,7 +119,7 @@ jobs:
       - name: Upload review and video artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: mirror-ultramotion-${{ env.VIDEO_PHASE }}
+          name: mirror-ultramotion-${{ steps.phase.outputs.phase }}
           path: |
             out/video.mp4
             out/video.html
