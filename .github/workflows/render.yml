@@ -1,47 +1,64 @@
-name: Render NEURA Impact Drop
+name: NEURA Impact Drop — Review then Render
 on:
   push:
-    branches: [main]
+    branches: [video/neura-impact]
     paths:
       - "AGENTS.md"
       - "templates/**"
       - "assets/brands/**"
       - "assets/sfx/**"
-      - "scripts/get_music.py"
-      - "scripts/validate_impact_drop.py"
-      - "scripts/make_energetic_music.sh"
+      - "scripts/**"
       - "out/video.html"
+      - "review/**"
       - ".github/workflows/render.yml"
+      - "SELECTION.md"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: product-ad-studio-impact-drop
+  group: neura-impact-fast
   cancel-in-progress: true
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 jobs:
-  render:
+  inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      fixes_pending: ${{ steps.gate.outputs.fixes_pending }}
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          ref: video/neura-impact
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg and rendering dependencies
+      - name: Install FFmpeg with bounded package retries
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          node --version
+          sudo timeout 300s apt-get update -o Acquire::Retries=3
+          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
+          ffprobe -version
+          node --version
           python --version
-      - name: Generate 150 BPM energetic soundtrack
+      - name: Givemotion doctor (install only if doctor fails)
+        shell: bash
+        run: |
+          set +e
+          npx --yes givemotion doctor 2>&1 | tee /tmp/doctor-first.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ] || grep -Eqi '(^|[[:space:]])(ERROR|✖|not found|missing)([[:space:]]|:|$)' /tmp/doctor-first.log; then
+            npx --yes givemotion install
+            npx --yes givemotion doctor 2>&1 | tee /tmp/doctor-final.log
+          else
+            cp /tmp/doctor-first.log /tmp/doctor-final.log
+          fi
+          ! grep -Eqi '(^|[[:space:]])(ERROR|✖|not found|missing)([[:space:]]|:|$)' /tmp/doctor-final.log
+      - name: Generate requested energetic music
         run: |
           python3 scripts/get_music.py energetic
           test -s assets/current-music.mp3
@@ -49,72 +66,127 @@ jobs:
           cp assets/current-music.mp3 out/assets/current-music.mp3
           cp assets/sfx/click.mp3 out/assets/sfx/click.mp3
           cp assets/sfx/whoosh.mp3 out/assets/sfx/whoosh.mp3
-          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 assets/current-music.mp3
-      - name: Analyze BPM and audio
-        run: |
-          npx --yes givemotion install
-          npx --yes givemotion doctor
-          npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
-          BPM=$(grep -Eo 'tempo: [0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $2}')
-          echo "Detected BPM: $BPM"
-          python -c "import sys; b=float(sys.argv[1]); assert 145 <= b <= 155, f'Expected 150 BPM, detected {b}'" "$BPM"
-      - name: Mix click and whoosh SFX on impact frames
+      - name: Analyze BPM and create timed impact mix
+        shell: bash
         run: |
           set -euo pipefail
+          npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
+          BPM=$(grep -Eo 'tempo: [0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $2}')
+          python -c "import sys; b=float(sys.argv[1]); assert 145 <= b <= 155, f'Expected 150 BPM, detected {b}'" "$BPM"
           ffmpeg -hide_banner -loglevel error -y \
-            -i assets/current-music.mp3 \
-            -i assets/sfx/click.mp3 -i assets/sfx/whoosh.mp3 \
+            -i assets/current-music.mp3 -i assets/sfx/click.mp3 -i assets/sfx/whoosh.mp3 \
             -filter_complex "[0:a]volume=0.82[bg];[1:a]asplit=7[ck1][ck2][ck3][ck4][ck5][ck6][ck7];[2:a]asplit=3[wh1][wh2][wh3];[ck1]adelay=2000|2000[c1];[ck2]adelay=3200|3200[c2];[ck3]adelay=5200|5200[c3];[ck4]adelay=5600|5600[c4];[ck5]adelay=6000|6000[c5];[ck6]adelay=8000|8000[c6];[ck7]adelay=10000|10000[c7];[wh1]volume=0.55,adelay=4800|4800[w1];[wh2]volume=0.55,adelay=7600|7600[w2];[wh3]volume=0.55,adelay=9600|9600[w3];[bg][c1][c2][c3][c4][c5][c6][c7][w1][w2][w3]amix=inputs=11:duration=first:dropout_transition=0,alimiter=limit=0.94[out]" \
             -map "[out]" -t 12 -c:a libmp3lame -b:a 192k assets/neura-mix.mp3
           cp assets/neura-mix.mp3 out/assets/current-music.mp3
           test -s out/assets/current-music.mp3
-      - name: Run Impact Drop preflight quality gates
+      - name: Validate source assumptions
         run: python3 scripts/validate_impact_drop.py --phase preflight
-      - name: Validate HTML and capture snapshots
+      - name: Givemotion check (zero errors and warnings)
+        shell: bash
         run: |
-          npx --yes givemotion check out/video.html
-          timeout 120s npx --yes givemotion snapshot out/video.html --max 8 --sheet-only
-          test -d out/snapshots || true
-          npx --yes givemotion check out/video.html
-      - name: Render 12-second vertical master
+          set -o pipefail
+          npx --yes givemotion check out/video.html 2>&1 | tee /tmp/givemotion-check.log
+          ERRORS=$( (grep -o '✖' /tmp/givemotion-check.log || true) | wc -l | tr -d ' ')
+          WARNINGS=$( (grep -o '⚠' /tmp/givemotion-check.log || true) | wc -l | tr -d ' ')
+          echo "CHECK_ERRORS=$ERRORS" >> "$GITHUB_ENV"
+          echo "CHECK_WARNINGS=$WARNINGS" >> "$GITHUB_ENV"
+          test "$ERRORS" -eq 0
+          test "$WARNINGS" -eq 0
+      - name: Snapshot every transition
+        run: npx --yes givemotion snapshot out/video.html --transitions
+      - name: First textual review
         run: |
-          npx --yes givemotion render out/video.html -o /tmp/neura-render.mp4 --quality high --motion-blur auto
-          test -s /tmp/neura-render.mp4
-      - name: Encode TikTok and Reels deliverable
+          npx --yes givemotion review out/video.html
+          test -s out/review/REVIEW.md
+          mkdir -p review
+          cp out/review/REVIEW.md review/REVIEW.md
+          if [ -f review/first-review-findings.md ]; then cat review/first-review-findings.md >> review/REVIEW.md; fi
+          if [ -f review/second-review-findings.md ]; then cat review/second-review-findings.md >> review/REVIEW.md; fi
+          cat review/REVIEW.md
+          cp review/REVIEW.md review/NEURA-review-current.md
+      - name: Decide whether manual fixes are pending
+        id: gate
+        shell: bash
+        run: |
+          if [ -f review/NEURA_REVIEW_FIXES_PENDING ]; then
+            echo "fixes_pending=true" >> "$GITHUB_OUTPUT"
+            echo "Review artifact captured. Rendering is intentionally blocked until review fixes are committed."
+          else
+            echo "fixes_pending=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neura-review-report
+          path: |
+            review/REVIEW.md
+            review/NEURA-review-current.md
+            out/review/
+            /tmp/doctor-final.log
+            /tmp/givemotion-check.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  render:
+    needs: inspect
+    if: needs.inspect.outputs.fixes_pending != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video/neura-impact
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg with bounded package retries
+        run: |
+          sudo timeout 300s apt-get update -o Acquire::Retries=3
+          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+          sudo fc-cache -f
+          fc-match 'Noto Sans Arabic'
+          ffmpeg -version
+          ffprobe -version
+      - name: Required second review (must precede render)
+        run: |
+          npx --yes givemotion review out/video.html
+          test -s out/review/REVIEW.md
+          cp out/review/REVIEW.md review/REVIEW.md
+          if [ -f review/first-review-findings.md ]; then cat review/first-review-findings.md >> review/REVIEW.md; fi
+          if [ -f review/second-review-findings.md ]; then cat review/second-review-findings.md >> review/REVIEW.md; fi
+          cat review/REVIEW.md
+      - name: Render only after review gates
+        run: npx --yes givemotion render out/video.html -o out/video.mp4 --quality high --motion-blur auto
+      - name: Encode TikTok deliverable and validate
         run: |
           set -euo pipefail
-          ffmpeg -hide_banner -y -i /tmp/neura-render.mp4 -i out/assets/current-music.mp3 \
+          ffmpeg -hide_banner -y -i out/video.mp4 -i out/assets/current-music.mp3 \
             -map 0:v:0 -map 1:a:0 -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" \
             -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.1 \
-            -c:a aac -b:a 160k -ar 48000 -t 12 -movflags +faststart out/video.mp4
-          test -s out/video.mp4
-          SIZE=$(stat -c%s out/video.mp4)
-          echo "Final size: $SIZE bytes"
-          test "$SIZE" -lt 20000000
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json out/video.mp4 | tee out/video-metadata.json
+            -c:a aac -b:a 160k -ar 48000 -t 12 -movflags +faststart /tmp/neura-final.mp4
+          mv /tmp/neura-final.mp4 out/video.mp4
           python3 scripts/validate_impact_drop.py --phase postflight
-      - name: Commit video, source, music and report
+          ls -lh out/video.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json out/video.mp4 | tee out/video-metadata.json
+      - name: Commit deliverables to the video branch only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/video.mp4 assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md
-          git add -f out/video-metadata.json
+          git add out/video.html out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md review/
+          git add -f out/video.mp4 out/video-metadata.json
           git diff --cached --check
-          if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
-          git commit -m "Create NEURA 12-second impact drop video"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
-      - name: Upload review artifact
-        uses: actions/upload-artifact@v4
+          git commit -m "Render NEURA impact drop deliverables"
+          git push origin HEAD:video/neura-impact
+      - uses: actions/upload-artifact@v4
         with:
-          name: neura-impact-drop-12s
+          name: neura-impact-drop-final
           path: |
             out/video.mp4
             out/video.html
             out/video-metadata.json
-            out/snapshots/
+            review/REVIEW.md
             SELECTION.md
-            assets/music-analysis.txt
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
