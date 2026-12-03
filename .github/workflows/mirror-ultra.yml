@@ -1,0 +1,116 @@
+name: MIRROR Ultramotion Explainer
+on:
+  push:
+    branches: [video/mirror-ultra]
+    paths: ["out/video.html","assets/brands/mirror.md","SELECTION.md",".github/workflows/mirror-ultra.yml"]
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "preflight (first review) or final (second review + render)"
+        required: true
+        type: choice
+        options: [preflight, final]
+        default: preflight
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: mirror-ultra-video
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GIVEMOTION_CHROME_ARGS: "--no-sandbox"
+      VIDEO_PHASE: ${{ inputs.phase || 'preflight' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video/mirror-ultra
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+      - name: Generate tech soundtrack
+        run: |
+          python3 scripts/get_music.py tech
+          test -s assets/current-music.mp3
+          mkdir -p out/assets review
+          cp assets/current-music.mp3 out/assets/current-music.mp3
+      - name: Doctor and install fallback
+        run: |
+          if ! npx --yes givemotion doctor; then
+            npx --yes givemotion install
+            npx --yes givemotion doctor
+          fi
+      - name: Analyze soundtrack
+        run: |
+          npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
+          BPM=$(grep -Eo '[0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $1}')
+          if [ -n "$BPM" ]; then sed -i -E "s/data-bpm=\"[0-9.]+\"/data-bpm=\"$BPM\"/" out/video.html; fi
+          echo "Detected BPM: ${BPM:-not reported}"
+      - name: Check and snapshot transitions
+        run: |
+          npx --yes givemotion check out/video.html
+          npx --yes givemotion snapshot out/video.html --transitions
+          npx --yes givemotion still out/video.html -t 0 -o review/first-frame.png
+      - name: First review
+        if: env.VIDEO_PHASE == 'preflight'
+        run: |
+          npx --yes givemotion review out/video.html
+          echo "===== FIRST REVIEW ====="
+          cat review/REVIEW.md | head -80
+      - name: Require corrections documented
+        if: env.VIDEO_PHASE == 'final'
+        run: grep -q "أسوأ 5 مشاكل.*معالجة" SELECTION.md
+      - name: Second and third review passes
+        if: env.VIDEO_PHASE == 'final'
+        run: |
+          npx --yes givemotion review out/video.html
+          cp review/REVIEW.md review/REVIEW-first-final.md
+          echo "===== REVIEW PASS 1 ====="
+          cat review/REVIEW.md | head -80
+          npx --yes givemotion review out/video.html
+          echo "===== REVIEW PASS 2 ====="
+          cat review/REVIEW.md | head -80
+      - name: Render and encode final
+        if: env.VIDEO_PHASE == 'final'
+        run: |
+          npx --yes givemotion render out/video.html -o /tmp/mirror-master.mp4
+          ffmpeg -hide_banner -y -i /tmp/mirror-master.mp4 -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.1 -an -movflags +faststart /tmp/mirror-video-noaudio.mp4
+          ffmpeg -hide_banner -y -i /tmp/mirror-video-noaudio.mp4 -i out/assets/current-music.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -ar 48000 -t 20 -movflags +faststart out/video.mp4
+          test -s out/video.mp4
+          SIZE=$(stat -c%s out/video.mp4); echo "Final size: $SIZE bytes"; test "$SIZE" -lt 20000000
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of json out/video.mp4 | tee out/video-metadata.json
+      - name: Commit deliverables to video branch only
+        if: env.VIDEO_PHASE == 'final'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt review/REVIEW.md review/REVIEW-first-final.md review/first-frame.png
+          git add assets/brands/mirror.md SELECTION.md
+          git diff --cached --check
+          git commit -m "Render MIRROR 20-second Ultramotion explainer" || echo "No generated changes"
+          git push origin HEAD:video/mirror-ultra
+      - name: Upload review and video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mirror-ultramotion-${{ env.VIDEO_PHASE }}
+          path: |
+            out/video.mp4
+            out/video.html
+            out/video-metadata.json
+            review/
+            SELECTION.md
+            assets/music-analysis.txt
+          if-no-files-found: warn
+          retention-days: 14
