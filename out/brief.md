@@ -12,7 +12,7 @@
 3. **9.2–13.4s — AI idea generation.** Hero: «هنا يأتي MIRROR». Explain that the app generates new ideas from an initial thought.
 4. **14.0–20.0s — Choose a direction.** Hero: «وسّع الفكرة. واختر اتجاهك». End on the MIRROR promise and keep the final frame visible through 20.0s.
 
-The 0.6-second intervals 3.8–4.4s, 8.6–9.2s and 13.4–14.0s are dedicated cross-wipe transitions between beats. Outgoing and incoming scenes share the same clip-path edge so the frame never goes blank; incoming text waits until the wipe completes.
+Between beats, use short clip-path cross-wipes. Outgoing and incoming scenes share the same edge so the frame never goes blank; incoming text waits until the wipe completes.
 
 ## Mandatory visual assets per scene
 - Scene 1: Tabler sparkles icon; blob-1 and circle-outline shapes; person illustration; hero line; layered navy/grid background.
