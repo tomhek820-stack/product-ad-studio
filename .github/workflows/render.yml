@@ -36,12 +36,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+      - name: Verify preinstalled FFmpeg
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          node --version
+          command -v ffmpeg
           ffmpeg -version
+          ffprobe -version
+          node --version
           python --version
       - name: Givemotion doctor (install only if doctor fails)
         shell: bash
@@ -135,10 +135,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+      - name: Verify preinstalled FFmpeg
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Required second review (must precede render)
         run: |
           npx --yes givemotion review out/video.html
