@@ -1,52 +1,45 @@
-# NEURA — Impact / Drop Selection Report
+# MIRROR — Ultramotion Explainer Selection
 
-## Output
-- Format: vertical 9:16, 1080×1920, 30fps, 12 seconds.
-- Delivery: H.264 MP4, AAC audio, fast-start, target below 20MB.
-- Brand: NEURA, conceptual AI assistant. No fabricated performance statistics.
+## Output target
+- 9:16, 1080×1920, 30fps, 20 seconds.
+- Instagram Reels safe areas; H.264 MP4, AAC audio, under 20MB.
+- Arabic RTL explanatory motion graphic.
 
-## Files created or updated
-- `assets/brands/neura.md`: new identity, requested palette, typography and brand rules.
-- `out/video.html`: rebuilt from the visual conventions of `templates/cinematic-starter.html`, with a complete Impact/Drop composition.
-- `assets/current-music.mp3`: generated energetic 150 BPM bass track using `python3 scripts/get_music.py energetic`.
-- `assets/neura-mix.mp3`: music mixed with click and whoosh effects.
-- `out/video.mp4`: final encoded social-video master.
-- `out/video-metadata.json`: machine-readable output validation.
-- `assets/music-analysis.txt`: Givemotion audio analysis.
+## Mandatory checklist from AGENTS.md
+1. Read `templates/cinematic-craft.md`: complete.
+2. Read `templates/cinematic-starter.html`: complete; `out/video.html` adapts its 3D depth, radial-light, grain, spring and camera foundation.
+3. Brand slug: `mirror`.
+4. `assets/brands/mirror.md`: created because it did not exist.
+5. Music: `assets/music/tech/tech-01.mp3` exists; run `python3 scripts/get_music.py tech` to create `assets/current-music.mp3`.
+6. Ultramotion template: `explain-a-number` (Flat Animation Explainer) selected from the 65 template folders because it is designed for narrated explainers. Read its TEMPLATE.md and `planets-gap` sample page/script/story files; original sample story is not reused.
+7. Starter: adapted the cinematic starter foundation rather than a blank page.
 
-## Impact techniques and implementation
-- White impact frames: full-frame white flash at each hit, two 30fps frames (approximately 66.7ms).
-- Screen shake: keyframed stage translation on every impact.
-- Text slam: each headline starts at scale(3), blur(20px), opacity 0 and resolves to scale(1), blur(0), opacity 1 over 250ms with cubic-bezier(.2,1.4,.4,1).
-- RGB split: red/cyan text-shadow active for approximately 100ms at each hit.
-- Flash: full-screen white layer synchronized with impact frames.
-- Zoom punch: stage scales from 1 to 1.08 and returns over 300ms.
-- Motion blur: the slam starts blurred and resolves sharply; depth layers use background blur.
-- Parallax: separate back, mid and front layers at different translateZ depths.
-- Click SFX: mixed at every impact.
-- Whoosh SFX: mixed at transitions.
-- Cinematic craft: radial light, restrained glow, film grain, depth, parallax and one focal action at a time.
+## Story
+| Time | Scene | Hero message |
+|---|---|---|
+| 0–5s | The stuck idea | عندك فكرة… لكن من أين تبدأ؟ |
+| 5–10s | Put it into words | اكتب فكرتك بكلماتك أنت |
+| 10–15s | AI idea generation | هنا يأتي MIRROR |
+| 15–20s | Choose a direction | وسّع الفكرة. واختر اتجاهك. |
 
-## Beat map
-Detected tempo: 150 BPM (149.974 BPM measured); one beat = 60/150 = 0.4 seconds. First detected beat/downbeat offset = 0.39 seconds. The listed impact timestamps land on the corresponding detected beats.
-| Time | Beat | Event |
-|---:|---:|---|
-| 2.00s | 5 | First title / opening impact |
-| 3.20s | 8 | NEURA hero reveal |
-| 5.20s | 13 | First keyword: يفهم |
-| 5.60s | 14 | Second keyword: ينظّم |
-| 6.00s | 15 | Third keyword: ينفّذ |
-| 8.00s | 20 | Main AI benefit reveal |
-| 10.00s | 25 | Final CTA impact |
+## Per-scene asset audit
+Each scene has a unique Tabler icon from `assets/icons/tabler/`, two or more shape files from `assets/shapes/`, one illustration from `assets/illustrations/`, a hero line, and layered gradient/grid background. No icon library is mixed in.
+- Scene 1: lightbulb; blob-1 + circle-outline (dots-grid mid layer); person.
+- Scene 2: message-square; blob-2 + dots-grid (grid + arrow-curve mid layer); phone.
+- Scene 3: brain; blob-1 + grid (circle-outline + arrow-curve mid layer); neural-net.
+- Scene 4: target; blob-2 + circle-outline (dots-grid + grid mid layer); monitor.
 
-Transitions: whoosh at 4.80s, 7.60s and 9.60s.
-SFX: click at all seven impact times. The opening remains visually restrained for the first 2 seconds. Each keyword card uses a high-contrast white backing above the impact flash.
+## Motion and transitions
+- Element entrances use spring-like cubic-bezier easing.
+- Cinematic camera push and parallax use separated Z-depth layers, perspective and background blur.
+- Scene changes use clip-path wipes; no plain fade-only transitions.
+- MIRROR wordmark is the continuity anchor.
 
-## Validation
-The GitHub Actions workflow runs:
-1. `npx givemotion check out/video.html`
-2. `npx givemotion snapshot out/video.html --max 8 --sheet-only`
-3. Givemotion render.
-4. FFmpeg H.264/AAC encode and ffprobe assertions for duration, dimensions, frame rate and file size.
+## Audio
+- Mood: tech. Use `python3 scripts/get_music.py tech`, which selects the repository's tech library track and writes `assets/current-music.mp3`.
+- Givemotion audio analysis writes the detected BPM into the HTML `data-bpm` value.
 
-Only report the final render as ready to publish after the workflow completes successfully and the output assertions pass.
+## Review record
+- Required sequence: `npx givemotion doctor` (install and repeat only if needed); `npx givemotion check out/video.html`; `npx givemotion snapshot out/video.html --transitions`; `npx givemotion still out/video.html -t 0 -o review/first-frame.png`; `npx givemotion review out/video.html` twice.
+- First review is the preflight gate. Its worst five issues must be fixed in the HTML before final phase. The second review is recorded after corrections.
+- Render only after the second review and checks pass.
