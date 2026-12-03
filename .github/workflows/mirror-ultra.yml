@@ -122,7 +122,7 @@ jobs:
         if: steps.phase.outputs.phase == 'final'
         run: |
           echo "===== cat review/REVIEW.md | head -40 ====="
-          cat out/review/REVIEW.md | head -40
+          cat review/REVIEW.md | head -40
           echo "===== ls -lh out/video.mp4 ====="
           ls -lh out/video.mp4
       - name: Commit deliverables to video branch only
