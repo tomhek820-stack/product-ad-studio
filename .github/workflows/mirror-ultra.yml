@@ -33,10 +33,10 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             PHASE="${{ inputs.phase }}"
-          elif [ "${{ github.event.action }}" = "opened" ]; then
-            PHASE=preflight
-          else
+          elif [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ github.event.action }}" = "synchronize" ]; then
             PHASE=final
+          else
+            PHASE=preflight
           fi
           echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
           echo "Selected phase: $PHASE"
