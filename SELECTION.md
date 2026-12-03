@@ -123,3 +123,7 @@ Five high-impact refinements applied after comparing the page against the genera
 3. Varied hero entrance easing per scene rather than applying one cubic-bezier curve to every entrance.
 4. Kept the last scene visible through the final frame at 20.0s, removing the previous final wipe-out.
 5. Added independent easing to the foreground art float to vary the motion rhythm while preserving the layered parallax composition.
+
+
+## FFPROBE_STATIC_TOOLING_FIX
+The render job installs both ffmpeg-static and ffprobe-static and adds both binaries to GITHUB_PATH. This prevents the render validation step from failing with `ffprobe: command not found`.
