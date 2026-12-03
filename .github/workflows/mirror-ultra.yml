@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v3
+  group: mirror-ultra-video-v4
   cancel-in-progress: false
 jobs:
   render:
@@ -47,14 +47,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+      - name: Verify FFmpeg
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
+          command -v ffmpeg
           ffmpeg -version
-          fc-match Arial
       - name: Generate tech soundtrack
         run: |
           python3 scripts/get_music.py tech
