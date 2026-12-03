@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "ultramotion": {
+      "commit": "c9f38da661bac86d29a720460fda20c7e82d4f5f",
+      "computedHash": "34a53c9d89d63a3ae392f24f049ea66a2cdb363cb3179970ab39b7891b6c26b4",
+      "installMode": "copy",
+      "skillPath": "skills/ultramotion/SKILL.md",
+      "source": "sunsiyuan/ultramotion",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

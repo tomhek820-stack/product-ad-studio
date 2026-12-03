@@ -1,0 +1,24 @@
+{
+  "name": "product-ad-studio",
+  "version": "1.0.0",
+  "description": "This repository contains a givemotion product ad and a separate 25-second Arabic technical explainer.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomhek820-stack/product-ad-studio.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tomhek820-stack/product-ad-studio/issues"
+  },
+  "homepage": "https://github.com/tomhek820-stack/product-ad-studio#readme",
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "blob-creator": "^0.2.1",
+    "motion": "^14.14.0"
+  }
+}
