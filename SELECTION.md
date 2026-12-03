@@ -97,3 +97,8 @@ The second review must confirm that missing-glyph warnings and empty frames are 
 - The latest report had 0 errors and 3 warnings: subtitle text overlapped during the first two cross-wipes, and the English tags briefly overlapped.
 - Incoming hero, subtitle and tag animations now start only after the corresponding cross-wipe ends (4.45s, 9.25s and 14.05s).
 - The review brief now treats the three 0.6s cross-wipes as transition intervals, not as content beats. Beat screenshots therefore land on settled, readable holds.
+
+## First review — pass 4
+- Result: 0 errors, 0 warnings, 1 style note (`same-ease`).
+- The review images showed the first hero still blurred at 0.27s, the third-scene caption/tag still clipping at the 9.27s hold, and the transition paragraph was parsed as an extra fifth beat.
+- The 12 entrances were using the same spring curve. The final correction shortens and unblurs the hero entrance, uses a distinct short caption easing, starts copy exactly after each wipe, and removes numeric transition ranges from the brief paragraph so the review sees exactly four beats.
