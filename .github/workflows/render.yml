@@ -149,6 +149,24 @@ jobs:
           fc-match 'Noto Sans Arabic'
           ffmpeg -version
           ffprobe -version
+      - name: Prepare music and sound effects in render job
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/get_music.py energetic
+          test -s assets/current-music.mp3
+          mkdir -p out/assets/sfx
+          cp assets/current-music.mp3 out/assets/current-music.mp3
+          cp assets/sfx/click.mp3 out/assets/sfx/click.mp3
+          cp assets/sfx/whoosh.mp3 out/assets/sfx/whoosh.mp3
+          npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
+          BPM=$(grep -Eo 'tempo: [0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $2}')
+          python -c "import sys; b=float(sys.argv[1]); assert 145 <= b <= 155, f'Expected 150 BPM, detected {b}'" "$BPM"
+          ffmpeg -hide_banner -loglevel error -y \
+            -i assets/current-music.mp3 -i assets/sfx/click.mp3 -i assets/sfx/whoosh.mp3 \
+            -filter_complex "[0:a]volume=0.82[bg];[1:a]asplit=7[ck1][ck2][ck3][ck4][ck5][ck6][ck7];[2:a]asplit=3[wh1][wh2][wh3];[ck1]adelay=2000|2000[c1];[ck2]adelay=3200|3200[c2];[ck3]adelay=5200|5200[c3];[ck4]adelay=5600|5600[c4];[ck5]adelay=6000|6000[c5];[ck6]adelay=8000|8000[c6];[ck7]adelay=10000|10000[c7];[wh1]volume=0.55,adelay=4800|4800[w1];[wh2]volume=0.55,adelay=7600|7600[w2];[wh3]volume=0.55,adelay=9600|9600[w3];[bg][c1][c2][c3][c4][c5][c6][c7][w1][w2][w3]amix=inputs=11:duration=first:dropout_transition=0,alimiter=limit=0.94[out]" \
+            -map "[out]" -t 12 -c:a libmp3lame -b:a 192k assets/neura-mix.mp3
+          cp assets/neura-mix.mp3 out/assets/current-music.mp3
       - name: Required second review (must precede render)
         run: |
           npx --yes givemotion review out/video.html
