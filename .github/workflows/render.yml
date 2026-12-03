@@ -36,9 +36,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify preinstalled FFmpeg
+      - name: Install FFmpeg with bounded package retries
         run: |
-          command -v ffmpeg
+          sudo timeout 300s apt-get update -o Acquire::Retries=3
+          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
           ffprobe -version
           node --version
@@ -135,9 +136,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify preinstalled FFmpeg
+      - name: Install FFmpeg with bounded package retries
         run: |
-          command -v ffmpeg
+          sudo timeout 300s apt-get update -o Acquire::Retries=3
+          sudo timeout 300s apt-get install -y --no-install-recommends ffmpeg
           ffmpeg -version
           ffprobe -version
       - name: Required second review (must precede render)
