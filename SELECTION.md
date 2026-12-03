@@ -17,10 +17,10 @@
 ## Story
 | Time | Scene | Hero message |
 |---|---|---|
-| 0.0–4.4s | The stuck idea | عندك فكرة... لكن من أين تبدأ؟ |
-| 3.8–9.2s | Put it into words | اكتب فكرتك بكلماتك أنت |
-| 8.6–14.0s | AI idea generation | هنا يأتي MIRROR |
-| 13.4–20.0s | Choose a direction | وسّع الفكرة. واختر اتجاهك. |
+| 0.0–3.8s | The stuck idea | عندك فكرة... لكن من أين تبدأ؟ |
+| 4.4–8.6s | Put it into words | اكتب فكرتك بكلماتك أنت |
+| 9.2–13.4s | AI idea generation | هنا يأتي MIRROR |
+| 14.0–20.0s | Choose a direction | وسّع الفكرة. واختر اتجاهك. |
 
 ## Per-scene asset audit
 Each scene has a unique Tabler icon from `assets/icons/tabler/`, two or more shape files from `assets/shapes/`, one illustration from `assets/illustrations/`, a hero line, and layered gradient/grid background. No icon library is mixed in.
@@ -92,3 +92,8 @@ The second review must confirm that missing-glyph warnings and empty frames are 
 - Fix: delay each incoming scene's subtitle and tag until its cross-wipe completes, using a spring + clip-path reveal rather than a fade.
 - The previous missing-glyph warnings, text-covered warnings, unsafe-zone brand warning, blank transition intervals and blank 20.0s end frame are no longer reported in this pass.
 - The brief is now present at `out/brief.md`, and the review includes `beats.png`.
+
+## First review — pass 3 corrections
+- The latest report had 0 errors and 3 warnings: subtitle text overlapped during the first two cross-wipes, and the English tags briefly overlapped.
+- Incoming hero, subtitle and tag animations now start only after the corresponding cross-wipe ends (4.45s, 9.25s and 14.05s).
+- The review brief now treats the three 0.6s cross-wipes as transition intervals, not as content beats. Beat screenshots therefore land on settled, readable holds.
