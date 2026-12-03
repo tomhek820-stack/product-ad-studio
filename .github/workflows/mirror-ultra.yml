@@ -60,6 +60,7 @@ jobs:
           test -s assets/current-music.mp3
           mkdir -p out/assets review
           cp assets/current-music.mp3 out/assets/current-music.mp3
+          cp -R assets/icons assets/shapes assets/illustrations out/assets/
       - name: Doctor and install fallback
         run: |
           if ! npx --yes givemotion doctor; then
@@ -87,7 +88,7 @@ jobs:
           cat review/REVIEW.md | head -80
       - name: Require corrections documented
         if: steps.phase.outputs.phase == 'final'
-        run: grep -q "أسوأ 5 مشاكل.*معالجة" SELECTION.md
+        run: grep -q "FIRST_REVIEW_FIXES_APPLIED" SELECTION.md
       - name: Second and third review passes
         if: env.VIDEO_PHASE == 'final'
         run: |
