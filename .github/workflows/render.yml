@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: neura-impact-drop
+  group: neura-impact-fast
   cancel-in-progress: true
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
