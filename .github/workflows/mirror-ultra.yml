@@ -91,10 +91,10 @@ jobs:
           npx --yes givemotion review out/video.html
           cp out/review/REVIEW.md out/review/REVIEW-first-final.md
           echo "===== REVIEW PASS 1 ====="
-          cat review/REVIEW.md | head -80
+          cat out/review/REVIEW.md | head -80
           npx --yes givemotion review out/video.html
           echo "===== REVIEW PASS 2 ====="
-          cat review/REVIEW.md | head -80
+          cat out/review/REVIEW.md | head -80
       - name: Render and encode final
         if: env.VIDEO_PHASE == 'final'
         run: |
@@ -118,7 +118,7 @@ jobs:
         if: steps.phase.outputs.phase == 'final'
         run: |
           echo "===== cat out/review/REVIEW.md | head -40 ====="
-          cat review/REVIEW.md | head -40
+          cat out/review/REVIEW.md | head -40
           echo "===== ls -lh out/video.mp4 ====="
           ls -lh out/video.mp4
       - name: Commit deliverables to video branch only
