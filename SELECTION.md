@@ -1,52 +1,52 @@
-# NEURA — Impact / Drop Selection Report
+# MIRROR — Mixed Styles Video Selection
 
-## Output
-- Format: vertical 9:16, 1080×1920, 30fps, 12 seconds.
-- Delivery: H.264 MP4, AAC audio, fast-start, target below 20MB.
-- Brand: NEURA, conceptual AI assistant. No fabricated performance statistics.
+## Deliverable
+- Duration: 28 seconds
+- Canvas: 1080 × 1920 (9:16)
+- Frame rate: 30 fps
+- Encoding target: H.264 video + AAC audio, MP4, under 25 MB
+- Platform: Instagram Reels
 
-## Files created or updated
-- `assets/brands/neura.md`: new identity, requested palette, typography and brand rules.
-- `out/video.html`: rebuilt from the visual conventions of `templates/cinematic-starter.html`, with a complete Impact/Drop composition.
-- `assets/current-music.mp3`: generated energetic 150 BPM bass track using `python3 scripts/get_music.py energetic`.
-- `assets/neura-mix.mp3`: music mixed with click and whoosh effects.
-- `out/video.mp4`: final encoded social-video master.
-- `out/video-metadata.json`: machine-readable output validation.
-- `assets/music-analysis.txt`: Givemotion audio analysis.
+## Seven-point checklist
+1. Read `templates/cinematic-craft.md` completely — done.
+2. Read `templates/cinematic-starter.html` — done; used as the structural base.
+3. Brand slug derived from MIRROR — `mirror`.
+4. Created `assets/brands/mirror.md` — done.
+5. Prepared tech soundtrack with `python3 scripts/get_music.py tech` in CI — required build step.
+6. Read `templates/styles-library.md` and `templates/mixed-video.md` completely — done.
+7. Built `out/video.html` from `templates/cinematic-starter.html` — done.
 
-## Impact techniques and implementation
-- White impact frames: full-frame white flash at each hit, two 30fps frames (approximately 66.7ms).
-- Screen shake: keyframed stage translation on every impact.
-- Text slam: each headline starts at scale(3), blur(20px), opacity 0 and resolves to scale(1), blur(0), opacity 1 over 250ms with cubic-bezier(.2,1.4,.4,1).
-- RGB split: red/cyan text-shadow active for approximately 100ms at each hit.
-- Flash: full-screen white layer synchronized with impact frames.
-- Zoom punch: stage scales from 1 to 1.08 and returns over 300ms.
-- Motion blur: the slam starts blurred and resolves sharply; depth layers use background blur.
-- Parallax: separate back, mid and front layers at different translateZ depths.
-- Click SFX: mixed at every impact.
-- Whoosh SFX: mixed at transitions.
-- Cinematic craft: radial light, restrained glow, film grain, depth, parallax and one focal action at a time.
+## Visual thread
+A luminous electric-cyan circular ring (#00d4ff), the MIRROR lens, appears in all six styles. Midnight (#0a0e1a) remains the shared stage; orange (#ff6b35) is reserved for discovery accents.
 
-## Beat map
-Detected tempo: 150 BPM (149.974 BPM measured); one beat = 60/150 = 0.4 seconds. First detected beat/downbeat offset = 0.39 seconds. The listed impact timestamps land on the corresponding detected beats.
-| Time | Beat | Event |
-|---:|---:|---|
-| 2.00s | 5 | First title / opening impact |
-| 3.20s | 8 | NEURA hero reveal |
-| 5.20s | 13 | First keyword: يفهم |
-| 5.60s | 14 | Second keyword: ينظّم |
-| 6.00s | 15 | Third keyword: ينفّذ |
-| 8.00s | 20 | Main AI benefit reveal |
-| 10.00s | 25 | Final CTA impact |
+## Six-scene sequence
 
-Transitions: whoosh at 4.80s, 7.60s and 9.60s.
-SFX: click at all seven impact times. The opening remains visually restrained for the first 2 seconds. Each keyword card uses a high-contrast white backing above the impact flash.
+| Time | Style | Story function | Transition |
+|---|---|---|---|
+| 0–3s | Kinetic Typography | Impact hook: «فكرتك التالية؟» | The cyan ring contracts into the explainer's idea node (morph) |
+| 3–9s | Flat 2D / Explainer | Three simple steps: capture, expand, choose | The idea node becomes the first chart marker (match cut) |
+| 9–15s | Data / Charts | Three ascending illustrative counts: 1 idea, 3 angles, 5 paths | The final chart ring becomes the 3D lens as the camera pushes through (camera pan / push) |
+| 15–21s | 3D / Parallax | MIRROR wordmark with layered extrusion and parallax | The lens breaks into motes and travels into the particle field (morph) |
+| 21–25s | Particles / Glow | Particles orbit and gather around the MIRROR mark | The particle ring locks into the final logo ring (match cut) |
+| 25–28s | Logo Sting | Final logo, «جرّب MIRROR» CTA | Opening hook returns as a compact echo for the Bookend |
 
-## Validation
-The GitHub Actions workflow runs:
-1. `npx givemotion check out/video.html`
-2. `npx givemotion snapshot out/video.html --max 8 --sheet-only`
-3. Givemotion render.
-4. FFmpeg H.264/AAC encode and ffprobe assertions for duration, dimensions, frame rate and file size.
+## Data integrity
+The numbers 1, 3 and 5 are illustrative product-workflow steps, not customer, usage, speed, or performance statistics.
 
-Only report the final render as ready to publish after the workflow completes successfully and the output assertions pass.
+## Motion craft
+- Every scene uses back / mid / front depth layers, perspective, Z offsets, background blur, and a controlled glow/shadow.
+- Entrances use spring-like easing; transitions use morph, match cut, clip-path shape bridges, or camera movement. No plain fade transition.
+- The particle passage is drawn procedurally on canvas with deterministic motion.
+- The opening phrase returns in the final shot as the bookend.
+
+## Audio
+- Mood: tech.
+- Source selection command: `python3 scripts/get_music.py tech`.
+- One continuous soundtrack; transition accents are visual, avoiding unsupported external sound assets.
+- BPM analysis and givemotion checks run in CI.
+
+## Files created for this video
+- `assets/brands/mirror.md` — new identity.
+- `out/video.html` — six-style motion composition derived from the cinematic starter.
+- `scripts/validate_mixed_video.py` — preflight and postflight delivery checks.
+- `.github/workflows/mirror-video.yml` — branch-scoped render, validation, artifact upload and branch-only output commit.
