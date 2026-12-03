@@ -102,3 +102,15 @@ The second review must confirm that missing-glyph warnings and empty frames are 
 - Result: 0 errors, 0 warnings, 1 style note (`same-ease`).
 - The review images showed the first hero still blurred at 0.27s, the third-scene caption/tag still clipping at the 9.27s hold, and the transition paragraph was parsed as an extra fifth beat.
 - The 12 entrances were using the same spring curve. The final correction shortens and unblurs the hero entrance, uses a distinct short caption easing, starts copy exactly after each wipe, and removes numeric transition ranges from the brief paragraph so the review sees exactly four beats.
+
+
+## First review findings and corrective actions
+
+The first automated check identified 2 broken image paths, Arabic glyph fallback warnings, a safe-zone warning on the wordmark, and low-motion holds. Corrective changes applied:
+1. Copy icon, shape and illustration asset directories into `out/assets/` at build time and resolve HTML assets relative to the rendered HTML.
+2. Replace Inter-only text rendering with an Arabic-capable system font stack (`Noto Naskh Arabic`, then Arial fallback).
+3. Keep the brand wordmark within the top safe zone and preserve the bottom progress bar outside the UI-covered region.
+4. Increase ongoing art, shape, subtitle and glass-card motion so scenes do not appear frozen.
+5. Preserve the four-scene story, original Tabler-only icons and clip-path scene wipes.
+
+FIRST_REVIEW_FIXES_APPLIED
