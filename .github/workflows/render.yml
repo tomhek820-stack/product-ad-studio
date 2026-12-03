@@ -174,8 +174,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md review/
-          git add -f out/video.mp4 out/video-metadata.json
+          git add out/video.html assets/music-analysis.txt assets/brands/neura.md SELECTION.md review/ out/brief.md
+          git add -f assets/current-music.mp3 assets/neura-mix.mp3 out/video.mp4 out/video-metadata.json
           git diff --cached --check
           git commit -m "Render NEURA impact drop deliverables"
           git push origin HEAD:video/neura-impact
