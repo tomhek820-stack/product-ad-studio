@@ -17,10 +17,10 @@
 ## Story
 | Time | Scene | Hero message |
 |---|---|---|
-| 0–5s | The stuck idea | عندك فكرة… لكن من أين تبدأ؟ |
-| 5–10s | Put it into words | اكتب فكرتك بكلماتك أنت |
-| 10–15s | AI idea generation | هنا يأتي MIRROR |
-| 15–20s | Choose a direction | وسّع الفكرة. واختر اتجاهك. |
+| 0.0–4.4s | The stuck idea | عندك فكرة... لكن من أين تبدأ؟ |
+| 3.8–9.2s | Put it into words | اكتب فكرتك بكلماتك أنت |
+| 8.6–14.0s | AI idea generation | هنا يأتي MIRROR |
+| 13.4–20.0s | Choose a direction | وسّع الفكرة. واختر اتجاهك. |
 
 ## Per-scene asset audit
 Each scene has a unique Tabler icon from `assets/icons/tabler/`, two or more shape files from `assets/shapes/`, one illustration from `assets/illustrations/`, a hero line, and layered gradient/grid background. No icon library is mixed in.
@@ -60,3 +60,28 @@ Each scene has a unique Tabler icon from `assets/icons/tabler/`, two or more sha
 - Foreground, illustration, shapes and halo animations were strengthened to remove static holds.
 
 The review stage has not yet completed successfully; do not treat the video as rendered or publish-ready until the next preflight review and final review/render run pass.
+
+## First visual review — pass 1
+- Result: 0 blocking errors, 15 warnings.
+- The 15 warnings were missing glyphs caused by using one font for both Arabic and Latin text. The Arabic font did not contain Latin brand/tag letters or the Unicode ellipsis; Arial did not contain Arabic glyphs.
+- Visual inspection of `overview.png`, `holds.png`, and the four motion strips found empty intervals at 3.8–4.4s, 8.6–9.2s and 13.4–14.0s; the final frame at 20.0s was also blank.
+- The review found no brief file, so `out/brief.md` has been added with the timed story beats and per-scene requirements.
+- Earlier text-covered warnings were addressed by moving each illustration below the subtitle area. The brand was moved further into the safe area.
+
+## Corrections applied after first review
+1. Arabic/Latin font separation: Noto Sans Arabic for Arabic text; Inter for English tags, brand and the MIRROR wordmark; replace Unicode ellipses with three periods and the em dash with a hyphen.
+2. Cross-wipes: outgoing and incoming scenes now use matching clip-path edges over the same transition windows, eliminating black gaps.
+3. Final hold: scene 4 stays visible at 100% (20.0s) instead of clipping to an empty frame.
+4. Brief: add `out/brief.md` so review can verify the requested beats.
+5. Layout: keep illustrations below subtitle text and maintain the MIRROR anchor inside the Reels safe area.
+
+First-pass scores (harsh scale, 10 = portfolio-ready):
+| Category | Score | Reason |
+|---|---:|---|
+| Brief | 7 | Correct four-part explanation, but the review had no brief file yet |
+| Spec | 8 | Correct 9:16, 1080×1920, 30fps, duration and palette |
+| Motion | 6 | Spring/parallax present, but cross-wipe gaps and blank end frame |
+| Craft | 7 | Consistent visual language; illustration/text spacing needed refinement |
+| Errors | 5 | 15 missing-glyph warnings and empty transition/end frames |
+
+The second review must confirm that missing-glyph warnings and empty frames are gone before the final render is enabled.
