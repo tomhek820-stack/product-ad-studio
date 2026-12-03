@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v10
+  group: mirror-ultra-video-v11
   cancel-in-progress: false
 jobs:
   render:
@@ -47,12 +47,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg from runner package cache
+      - name: Install FFmpeg static binary
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          command -v ffmpeg
+          npm install --no-save ffmpeg-static
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$(node -e "process.stdout.write(require('ffmpeg-static'))")" "$HOME/.local/bin/ffmpeg"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           ffmpeg -version
       - name: Generate tech soundtrack
         run: |
