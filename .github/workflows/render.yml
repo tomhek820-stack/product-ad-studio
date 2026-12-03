@@ -151,7 +151,10 @@ jobs:
       - name: Required second review (must precede render)
         run: |
           npx --yes givemotion review out/video.html
-          test -s review/REVIEW.md
+          test -s out/review/REVIEW.md
+          cp out/review/REVIEW.md review/REVIEW.md
+          if [ -f review/first-review-findings.md ]; then cat review/first-review-findings.md >> review/REVIEW.md; fi
+          if [ -f review/second-review-findings.md ]; then cat review/second-review-findings.md >> review/REVIEW.md; fi
           cat review/REVIEW.md
       - name: Render only after review gates
         run: npx --yes givemotion render out/video.html -o out/video.mp4 --quality high --motion-blur auto
