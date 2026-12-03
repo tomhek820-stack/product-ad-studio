@@ -52,7 +52,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
           ffmpeg -version
-          fc-match 'Noto Sans Arabic'
+          fc-match 'DejaVu Sans'
       - name: Generate tech soundtrack
         run: |
           python3 scripts/get_music.py tech
@@ -81,7 +81,7 @@ jobs:
         run: |
           npx --yes givemotion review out/video.html
           echo "===== FIRST REVIEW ====="
-          cat review/REVIEW.md | head -80
+          cat out/review/REVIEW.md | head -80
       - name: Require corrections documented
         if: steps.phase.outputs.phase == 'final'
         run: grep -q "أسوأ 5 مشاكل.*معالجة" SELECTION.md
@@ -89,7 +89,7 @@ jobs:
         if: env.VIDEO_PHASE == 'final'
         run: |
           npx --yes givemotion review out/video.html
-          cp review/REVIEW.md review/REVIEW-first-final.md
+          cp out/review/REVIEW.md out/review/REVIEW-first-final.md
           echo "===== REVIEW PASS 1 ====="
           cat review/REVIEW.md | head -80
           npx --yes givemotion review out/video.html
@@ -117,7 +117,7 @@ jobs:
       - name: Print final review and file size
         if: steps.phase.outputs.phase == 'final'
         run: |
-          echo "===== cat review/REVIEW.md | head -40 ====="
+          echo "===== cat out/review/REVIEW.md | head -40 ====="
           cat review/REVIEW.md | head -40
           echo "===== ls -lh out/video.mp4 ====="
           ls -lh out/video.mp4
@@ -126,7 +126,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt review/REVIEW.md review/REVIEW-first-final.md review/first-frame.png
+          git add -f out/video.mp4 out/video-metadata.json out/video.html out/assets/current-music.mp3 assets/current-music.mp3 assets/music-analysis.txt out/review/REVIEW.md out/review/REVIEW-first-final.md review/first-frame.png
           git add assets/brands/mirror.md SELECTION.md
           git diff --cached --check
           git commit -m "Render MIRROR 20-second Ultramotion explainer" || echo "No generated changes"
@@ -140,6 +140,8 @@ jobs:
             out/video.html
             out/video-metadata.json
             review/
+            out/review/
+            out/snapshots/
             SELECTION.md
             assets/music-analysis.txt
           if-no-files-found: warn
