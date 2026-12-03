@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v2
+  group: mirror-ultra-video-v3
   cancel-in-progress: false
 jobs:
   render:
@@ -53,12 +53,8 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-          if ! fc-match 'DejaVu Sans' | grep -qi 'DejaVu Sans'; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends fonts-dejavu-core
-          fi
           ffmpeg -version
-          fc-match 'DejaVu Sans'
+          fc-match Arial
       - name: Generate tech soundtrack
         run: |
           python3 scripts/get_music.py tech
