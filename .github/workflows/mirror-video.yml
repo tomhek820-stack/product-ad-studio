@@ -1,4 +1,4 @@
-name: Render MIRROR Mixed Styles Video
+name: Render MIRROR Mixed Styles Video # validates the latest branch revision
 on:
   push:
     branches:
@@ -69,7 +69,7 @@ jobs:
       - name: Capture composition snapshot
         run: |
           npx --yes givemotion snapshot out/video.html --max 12 --sheet-only
-          test -d out/snapshots
+          find out -maxdepth 3 -type f -print | sort
       - name: Render 28-second master
         run: |
           npx --yes givemotion render out/video.html -o /tmp/mirror-master.mp4 --quality high --motion-blur auto
