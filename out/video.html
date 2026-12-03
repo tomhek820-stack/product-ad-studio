@@ -26,11 +26,11 @@ body{font-family:var(--font);color:#fff;perspective:1400px;perspective-origin:50
 .sub{position:absolute;left:100px;right:100px;top:65%;text-align:center;font-size:48px;line-height:1.45;color:#dce9f5;font-weight:700}
 .brand-chip{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:15px 28px;border:1px solid #00d4ff88;border-radius:999px;color:#fff;font-size:26px;letter-spacing:8px;background:#07111ddd;box-shadow:0 0 35px #00d4ff22}
 .scene-note{position:absolute;bottom:145px;left:70px;right:70px;text-align:center;color:#a0aec0;font-size:26px;letter-spacing:4px}
-.spring{animation:springIn .85s cubic-bezier(.34,1.56,.64,1) both}
+.spring{animation:springIn .85s cubic-bezier(.34,1.56,.64,1) both}\n#scene-flat .spring{animation-delay:3.15s}\n#scene-3d .spring{animation-delay:15.15s}\n#scene-particles .spring{animation-delay:21.15s}\n#scene-sting .spring{animation-delay:25.15s}
 @keyframes springIn{0%{opacity:0;transform:translateY(110px) scale(.78);filter:blur(16px)}70%{opacity:1;transform:translateY(-9px) scale(1.035);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .slam{animation:slam .72s cubic-bezier(.2,1.45,.4,1) both}
 @keyframes slam{0%{opacity:0;transform:scale(2.8) rotate(-5deg);filter:blur(18px);text-shadow:-5px 0 #ff6b35,5px 0 #00d4ff}65%{opacity:1;transform:scale(.96) rotate(1deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0);text-shadow:0 0 40px #00d4ff88}}
-/* Six authored scene windows; entrances/exits are shape reveals, never plain fades. */
+/* Six authored scene windows; entrances and exits use shape-based reveals. */
 #scene-kinetic{visibility:visible;animation:window1 28s steps(1,end) both}
 #scene-flat{animation:window2 28s linear both}
 #scene-data{animation:window3 28s linear both}
@@ -102,7 +102,7 @@ body{font-family:var(--font);color:#fff;perspective:1400px;perspective-origin:50
 </section>
 <section class="scene" id="scene-particles">
  <div class="layer-back"><div class="grid"></div><div class="ring" style="width:850px;height:850px"></div></div><div class="layer-mid"><div class="ring"></div></div>
- <div class="layer-front"><canvas id="particle-canvas" width="1080" height="1920"></canvas><div class="brand-chip">IDEAS IN MOTION</div><div class="logo-3d">MIRROR</div><div class="particle-copy">كل احتمال يفتح باباً جديداً</div><div class="scene-note">05 / PARTICLES & GLOW</div></div>
+ <div class="layer-front"><canvas id="particle-canvas" width="1080" height="1920"></canvas><div class="brand-chip">IDEAS IN MOTION</div><div class="logo-3d spring">MIRROR</div><div class="particle-copy">كل احتمال يفتح باباً جديداً</div><div class="scene-note">05 / PARTICLES & GLOW</div></div>
 </section>
 <section class="scene" id="scene-sting">
  <div class="layer-back"><div class="grid"></div><div class="final-ring"></div></div><div class="layer-mid"><div class="final-ring" style="width:780px;height:780px;opacity:.3"></div></div>
