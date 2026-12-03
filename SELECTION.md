@@ -127,3 +127,7 @@ Five high-impact refinements applied after comparing the page against the genera
 
 ## FFPROBE_STATIC_TOOLING_FIX
 The render job installs both ffmpeg-static and ffprobe-static and adds both binaries to GITHUB_PATH. This prevents the render validation step from failing with `ffprobe: command not found`.
+
+
+## RETRIGGER_AFTER_FFPROBE_WORKFLOW_PATCH
+The current final-render workflow now installs both FFmpeg and FFprobe static executables and exports their directory through GITHUB_PATH. Validation will be rerun against this workflow revision.
