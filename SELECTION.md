@@ -43,3 +43,20 @@ Each scene has a unique Tabler icon from `assets/icons/tabler/`, two or more sha
 - Required sequence: `npx givemotion doctor` (install and repeat only if needed); `npx givemotion check out/video.html`; `npx givemotion snapshot out/video.html --transitions`; `npx givemotion still out/video.html -t 0 -o review/first-frame.png`; `npx givemotion review out/video.html` twice.
 - First review is the preflight gate. Its worst five issues must be fixed in the HTML before final phase. The second review is recorded after corrections.
 - Render only after the second review and checks pass.
+
+## Preflight diagnostics and corrections
+
+### Check attempt 1
+- `givemotion doctor`: passed without requiring the install fallback.
+- Tech soundtrack generation and `givemotion audio`: passed; measured 90 BPM.
+- `givemotion check`: 1 blocking `image-broken` error and 27 warnings.
+- Root causes: page-relative image paths were incorrect; scene boundaries briefly overlapped; brand/tag placements entered the Reels safe-zone overlay; Cairo was not installed; several long holds had insufficient visible motion.
+
+### Check attempt 2
+- `givemotion check`: 2 blocking `image-broken` errors and 19 warnings.
+- The remaining icon files `lightbulb.svg` and `message-square.svg` were repository placeholder files, not actual SVG artwork. They were replaced with verified Tabler assets `sparkles.svg` and `search.svg`.
+- Inter was confirmed to lack Arabic glyph coverage. The workflow now installs `fonts-noto-core`; the page uses Noto Sans Arabic with Noto Naskh Arabic and Arial fallbacks.
+- The brand anchor and scene elements were moved farther inside the platform safe area.
+- Foreground, illustration, shapes and halo animations were strengthened to remove static holds.
+
+The review stage has not yet completed successfully; do not treat the video as rendered or publish-ready until the next preflight review and final review/render run pass.
