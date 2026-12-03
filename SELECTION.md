@@ -114,3 +114,12 @@ The first automated check identified 2 broken image paths, Arabic glyph fallback
 5. Preserve the four-scene story, original Tabler-only icons and clip-path scene wipes.
 
 FIRST_REVIEW_FIXES_APPLIED
+
+## Second review refinements (before final passes)
+
+Five high-impact refinements applied after comparing the page against the generated beat brief:
+1. Corrected the timeline to the exact beat windows: 0.0–3.8s, 4.4–8.6s, 9.2–13.4s and 14.0–20.0s, with three 0.6s clip-path transition windows.
+2. Corrected scene 1 icon to Tabler `sparkles.svg` and scene 2 to Tabler `search.svg`, matching the approved brief.
+3. Varied hero entrance easing per scene rather than applying one cubic-bezier curve to every entrance.
+4. Kept the last scene visible through the final frame at 20.0s, removing the previous final wipe-out.
+5. Added independent easing to the foreground art float to vary the motion rhythm while preserving the layered parallax composition.
