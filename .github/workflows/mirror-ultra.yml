@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: mirror-ultra-video-v11
+  group: mirror-ultra-video-v12
   cancel-in-progress: false
 jobs:
   render:
@@ -91,6 +91,7 @@ jobs:
         run: grep -q "FIRST_REVIEW_FIXES_APPLIED" SELECTION.md
       - name: Second and third review passes
         if: steps.phase.outputs.phase == 'final'
+        timeout-minutes: 12
         run: |
           npx --yes givemotion review out/video.html
           cp out/review/REVIEW.md out/review/REVIEW-first-final.md
