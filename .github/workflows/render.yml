@@ -18,8 +18,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: product-ad-studio-render-${{ github.ref }}
-  cancel-in-progress: true
+  # Push and pull_request events for the same source branch must share one lock.
+  group: product-ad-studio-render-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 jobs:
@@ -29,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: true
       - uses: actions/setup-node@v4
         with:
@@ -127,9 +129,12 @@ jobs:
           git diff --cached --check
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
           git commit -m "Render NOVA ONE product advertisement"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:"${GITHUB_REF_NAME}"
+          # Rebase only onto the same source branch, never onto main: main may
+          # contain independent files with the same paths, causing add/add conflicts.
+          TARGET_BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git fetch origin "$TARGET_BRANCH"
+          git rebase "origin/$TARGET_BRANCH"
+          git push origin HEAD:"$TARGET_BRANCH"
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
