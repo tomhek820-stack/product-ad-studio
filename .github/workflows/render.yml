@@ -118,8 +118,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/brief.md out/first-frame.png out/review assets/brands/nova-one.md templates/product-ad.md SELECTION.md
-          git add -f out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3
+          git add out/video.html out/brief.md assets/brands/nova-one.md templates/product-ad.md SELECTION.md
+          # Generated review media is intentionally ignored by out/*; force-add only paths that exist.
+          for path in out/video.mp4 out/video-metadata.json out/first-frame.png out/review out/snapshots out/assets; do
+            if [ -e "$path" ]; then git add -f "$path"; fi
+          done
+          git add -f assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3
           git diff --cached --check
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
           git commit -m "Render NOVA ONE product advertisement"
