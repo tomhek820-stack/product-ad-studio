@@ -1,7 +1,7 @@
-name: Render NEURA Impact Drop
+name: Render Product Ad
 on:
   push:
-    branches: [main]
+    branches: [main, 'video/**']
     paths:
       - "AGENTS.md"
       - "templates/**"
@@ -12,12 +12,15 @@ on:
       - "scripts/make_energetic_music.sh"
       - "out/video.html"
       - ".github/workflows/render.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: product-ad-studio-impact-drop
-  cancel-in-progress: true
+  # Push and pull_request events for the same source branch must share one lock.
+  group: product-ad-studio-render-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
 env:
   GIVEMOTION_CHROME_ARGS: "--no-sandbox"
 jobs:
@@ -27,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: true
       - uses: actions/setup-node@v4
         with:
@@ -49,11 +53,14 @@ jobs:
           cp assets/current-music.mp3 out/assets/current-music.mp3
           cp assets/sfx/click.mp3 out/assets/sfx/click.mp3
           cp assets/sfx/whoosh.mp3 out/assets/sfx/whoosh.mp3
+          cp -R assets/icons assets/shapes assets/illustrations out/assets/
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 assets/current-music.mp3
-      - name: Analyze BPM and audio
+      - name: Install givemotion and run doctor
         run: |
           npx --yes givemotion install
           npx --yes givemotion doctor
+      - name: Analyze BPM and audio
+        run: |
           npx --yes givemotion audio assets/current-music.mp3 2>&1 | tee assets/music-analysis.txt
           BPM=$(grep -Eo 'tempo: [0-9]+([.][0-9]+)? BPM' assets/music-analysis.txt | head -1 | awk '{print $2}')
           echo "Detected BPM: $BPM"
@@ -70,20 +77,36 @@ jobs:
           test -s out/assets/current-music.mp3
       - name: Run Impact Drop preflight quality gates
         run: python3 scripts/validate_impact_drop.py --phase preflight
-      - name: Validate HTML and capture snapshots
+      - name: Validate HTML and capture transition snapshots
         run: |
           npx --yes givemotion check out/video.html
-          timeout 120s npx --yes givemotion snapshot out/video.html --max 8 --sheet-only
+          timeout 180s npx --yes givemotion snapshot out/video.html --transitions
           test -d out/snapshots || true
-          npx --yes givemotion check out/video.html
+      - name: Inspect first frame
+        run: |
+          npx --yes givemotion still out/video.html -t 0 -o out/first-frame.png
+          test -s out/first-frame.png
+      - name: Review pass 1
+        run: |
+          mkdir -p out/review
+          npx --yes givemotion review out/video.html --brief out/brief.md
+          test -s out/review/REVIEW.md
+          cat out/review/REVIEW.md
+      - name: Review pass 2
+        run: |
+          npx --yes givemotion review out/video.html --brief out/brief.md
+          test -s out/review/REVIEW.md
+          cat out/review/REVIEW.md
+      - name: Final HTML check after reviews
+        run: npx --yes givemotion check out/video.html
       - name: Render 12-second vertical master
         run: |
-          npx --yes givemotion render out/video.html -o /tmp/neura-render.mp4 --quality high --motion-blur auto
-          test -s /tmp/neura-render.mp4
+          npx --yes givemotion render out/video.html -o /tmp/product-ad-render.mp4 --quality high --motion-blur auto
+          test -s /tmp/product-ad-render.mp4
       - name: Encode TikTok and Reels deliverable
         run: |
           set -euo pipefail
-          ffmpeg -hide_banner -y -i /tmp/neura-render.mp4 -i out/assets/current-music.mp3 \
+          ffmpeg -hide_banner -y -i /tmp/product-ad-render.mp4 -i out/assets/current-music.mp3 \
             -map 0:v:0 -map 1:a:0 -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" \
             -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.1 \
             -c:a aac -b:a 160k -ar 48000 -t 12 -movflags +faststart out/video.mp4
@@ -97,23 +120,32 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/video.mp4 assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/neura.md SELECTION.md
-          git add -f out/video-metadata.json
+          git add out/video.html out/brief.md assets/brands/nova-one.md templates/product-ad.md SELECTION.md
+          # Generated review media is intentionally ignored by out/*; force-add only paths that exist.
+          for path in out/video.mp4 out/video-metadata.json out/first-frame.png out/review out/snapshots out/assets; do
+            if [ -e "$path" ]; then git add -f "$path"; fi
+          done
+          git add -f assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3
           git diff --cached --check
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
-          git commit -m "Create NEURA 12-second impact drop video"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git commit -m "Render NOVA ONE product advertisement"
+          # Rebase only onto the same source branch, never onto main: main may
+          # contain independent files with the same paths, causing add/add conflicts.
+          TARGET_BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git fetch origin "$TARGET_BRANCH"
+          git rebase "origin/$TARGET_BRANCH"
+          git push origin HEAD:"$TARGET_BRANCH"
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
-          name: neura-impact-drop-12s
+          name: nova-one-product-ad
           path: |
             out/video.mp4
             out/video.html
             out/video-metadata.json
             out/snapshots/
+            out/first-frame.png
+            out/review/
             SELECTION.md
             assets/music-analysis.txt
           if-no-files-found: warn
