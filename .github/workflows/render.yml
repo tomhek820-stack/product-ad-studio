@@ -1,7 +1,7 @@
 name: Render Product Ad
 on:
   push:
-    branches: [main]
+    branches: [main, 'video/**']
     paths:
       - "AGENTS.md"
       - "templates/**"
@@ -84,6 +84,7 @@ jobs:
           test -s out/first-frame.png
       - name: Review pass 1
         run: |
+          mkdir -p out/review
           npx --yes givemotion review out/video.html --brief out/brief.md
           test -s out/review/REVIEW.md
           cat out/review/REVIEW.md
@@ -97,11 +98,11 @@ jobs:
       - name: Render 12-second vertical master
         run: |
           npx --yes givemotion render out/video.html -o /tmp/product-ad-render.mp4 --quality high --motion-blur auto
-          test -s /tmp/neura-render.mp4
+          test -s /tmp/product-ad-render.mp4
       - name: Encode TikTok and Reels deliverable
         run: |
           set -euo pipefail
-          ffmpeg -hide_banner -y -i /tmp/neura-render.mp4 -i out/assets/current-music.mp3 \
+          ffmpeg -hide_banner -y -i /tmp/product-ad-render.mp4 -i out/assets/current-music.mp3 \
             -map 0:v:0 -map 1:a:0 -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" \
             -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.1 \
             -c:a aac -b:a 160k -ar 48000 -t 12 -movflags +faststart out/video.mp4
@@ -115,8 +116,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/brief.md out/video.mp4 out/first-frame.png out/review assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3 assets/brands/nova-one.md templates/product-ad.md SELECTION.md
-          git add -f out/video-metadata.json
+          git add out/video.html out/brief.md out/first-frame.png out/review assets/brands/nova-one.md templates/product-ad.md SELECTION.md
+          git add -f out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/music-analysis.txt assets/neura-mix.mp3
           git diff --cached --check
           if git diff --cached --quiet; then echo "No generated changes"; exit 0; fi
           git commit -m "Render NOVA ONE product advertisement"
