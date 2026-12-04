@@ -12,6 +12,8 @@ on:
       - "scripts/make_energetic_music.sh"
       - "out/video.html"
       - ".github/workflows/render.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
