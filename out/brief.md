@@ -1,4 +1,4 @@
-# 3 AI Tools — Video brief
+# Brief — 3 AI Tools
 
 ## Format
 - 9:16 vertical, 1080×1920, 30fps, exactly 15 seconds.
@@ -6,7 +6,7 @@
 - Audience: short-form social viewers interested in practical AI tools.
 - Brand signature: أبو محمد تك.
 
-## Timed beats
+## Beats
 - 0.00–2.00: «3 أدوات AI ستغير يومك» — fast kinetic hook.
 - 2.00–6.00: ChatGPT — message-square — «اكتب أي شيء».
 - 6.00–10.00: Midjourney — palette — «ارسم أي شيء».
