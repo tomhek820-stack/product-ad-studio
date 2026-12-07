@@ -29,7 +29,7 @@ jobs:
       - name: Install FFmpeg and rendering dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
           node --version
           ffmpeg -version
           python3 --version
@@ -60,11 +60,14 @@ jobs:
         run: |
           npx --yes givemotion review out/video.html
           mkdir -p review/pass-1
-          cp review/REVIEW.md review/pass-1/REVIEW.md
-          cp review/overview.png review/pass-1/overview.png || true
+          cp out/review/REVIEW.md review/pass-1/REVIEW.md
+          cp out/review/overview.png review/pass-1/overview.png || true
+          cat out/review/REVIEW.md
       - name: Review pass 2
         run: |
           npx --yes givemotion review out/video.html
+          mkdir -p review
+          cp out/review/REVIEW.md review/REVIEW.md
           test -s review/REVIEW.md
           head -30 review/REVIEW.md
       - name: Render master
@@ -99,7 +102,8 @@ jobs:
           - Template: templates/3-ai-tools.md (new 15-second explainer).
           - Base: templates/cinematic-starter.html adapted into out/video.html.
           - Music: energetic, generated with python3 scripts/get_music.py energetic.
-          - Motion: spring entrances; text slam scale 3→1 with blur; 0.3s clip-path wipes, no fade.
+          - Motion: spring entrances; text slam scale 3→1 with blur; 0.3s clip-path wipes, no fade. Scene illustrations shrink out before each hand-over.
+          - Intentional brief CTA flash (1 second, as requested) is annotated with data-check=quick-ok.
           - Every scene contains icon, two shapes, illustration, hero text, and background.
           - Review sequence: doctor → check → snapshot --transitions → critical stills → review twice → render.
           - Output target: 1080×1920, H.264, 30fps, 15 seconds, below 15MB.
