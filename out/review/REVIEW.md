@@ -19,15 +19,15 @@ For each beat, check its frames in `beats.png` against every word of it: is ever
 stated colour, size and position, in the stated state (numbers, labels, which item is selected), by the time it says,
 and is nothing extra there (an effect, a glow, a leftover from the last beat, a part cut by an old container)?
 
-1. **0–2 s**: 0–2s: quiet product silhouette and the line «لحظتك تبدأ الآن». - 2–3.2s: first impact, «استعد للمختلف». - 3.2–5.2s: NOVA ONE hero reveal. - 5.2–8s: three separate beat-synced words: «تصميم»، «تفاصيل»، «حضور». - 8–10s: payoff: «تقنية تليق بلحظتك». - 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
+1. **0–2 s**: 0–2s: quiet product silhouette and the line «لحظتك تبدأ الآن».
 
-2. **2–3.2 s**: 2–3.2s: first impact, «استعد للمختلف». - 3.2–5.2s: NOVA ONE hero reveal. - 5.2–8s: three separate beat-synced words: «تصميم»، «تفاصيل»، «حضور». - 8–10s: payoff: «تقنية تليق بلحظتك». - 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
+2. **2–3.2 s**: 2–3.2s: first impact, «استعد للمختلف».
 
-3. **3.2–5.2 s**: 3.2–5.2s: NOVA ONE hero reveal. - 5.2–8s: three separate beat-synced words: «تصميم»، «تفاصيل»، «حضور». - 8–10s: payoff: «تقنية تليق بلحظتك». - 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
+3. **3.2–5.2 s**: 3.2–5.2s: NOVA ONE hero reveal.
 
-4. **5.2–8 s**: 5.2–8s: three separate beat-synced words: «تصميم»، «تفاصيل»، «حضور». - 8–10s: payoff: «تقنية تليق بلحظتك». - 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
+4. **5.2–8 s**: 5.2–8s: three separate beat-synced words: «تصميم»، «تفاصيل»، «حضور».
 
-5. **8–10 s**: 8–10s: payoff: «تقنية تليق بلحظتك». - 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
+5. **8–10 s**: 8–10s: payoff: «تقنية تليق بلحظتك».
 
 6. **10–12 s**: 10–12s: final CTA: «اكتشف NOVA ONE» and return to the opening product silhouette.
 
