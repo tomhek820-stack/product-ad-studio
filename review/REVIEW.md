@@ -19,25 +19,7 @@ Judge what is on screen, not what the code meant.
 video.html: 1080x1920 30fps 15.00s, 0 timed elements
 motion  |▁▁▁▃▄▂▁    ██▃▁    ██▂▁    ██|  (one mark = 0.5 s, taller = more of the picture changing)
          0   2   4   6   8   10  12  14  s
-⚠ [missing-glyph] at 2.27–5.93s  section.scene.chat:nth-of-type(2) > div.layer-front:nth-of-type(3) > div.brand:nth-of-type(1)  "01 / 03"
-    The font "Noto Sans Arabic" has no "/": this character is drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-⚠ [missing-glyph] at 2.60–5.83s  section.scene.chat:nth-of-type(2) > div.layer-front:nth-of-type(3) > h2.tool-name  "ChatGPT"
-    The font "Noto Sans Arabic" has no "C", "h", "a", "t", "G", "P", "T": these characters are drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-⚠ [missing-glyph] at 6.27–9.97s  section.scene.mid:nth-of-type(3) > div.layer-front:nth-of-type(3) > div.brand:nth-of-type(1)  "02 / 03"
-    The font "Noto Sans Arabic" has no "/": this character is drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-⚠ [missing-glyph] at 6.60–9.90s  section.scene.mid:nth-of-type(3) > div.layer-front:nth-of-type(3) > h2.tool-name  "Midjourney"
-    The font "Noto Sans Arabic" has no "M", "i", "d", "j", "o", "u", "r", "n", "e", "y": these characters are drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-⚠ [missing-glyph] at 10.27–13.97s  section.scene.notion:nth-of-type(4) > div.layer-front:nth-of-type(3) > div.brand:nth-of-type(1)  "03 / 03"
-    The font "Noto Sans Arabic" has no "/": this character is drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-⚠ [missing-glyph] at 10.60–13.90s  section.scene.notion:nth-of-type(4) > div.layer-front:nth-of-type(3) > h2.tool-name  "Notion AI"
-    The font "Noto Sans Arabic" has no "N", "o", "t", "i", "n", "A", "I": these characters are drawn in a fallback font (another face, weight and width).
-    fix: Use characters the font has (a smaller, lowered "2" for "₂"; "->" or an SVG arrow for "→"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.
-0 errors, 6 warnings
+✓ No problems found.
 ```
 
 ## Score it, then fix
