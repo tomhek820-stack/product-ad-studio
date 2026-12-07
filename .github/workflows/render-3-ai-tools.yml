@@ -100,7 +100,7 @@ jobs:
           # 3 AI Tools — Production selection
           - Brand: assets/brands/3-ai-tools.md (new technology/AI identity).
           - Template: templates/3-ai-tools.md (new 15-second explainer).
-          - Base: templates/cinematic-starter.html adapted into out/video.html.
+          - Base: templates/cinematic-starter.html adapted into out/video.html; out/brief.md drives both review passes.
           - Music: energetic, generated with python3 scripts/get_music.py energetic.
           - Motion: spring entrances; text slam scale 3→1 with blur; 0.3s clip-path wipes, no fade. Scene illustrations shrink out before each hand-over.
           - Intentional brief CTA flash (1 second, as requested) is annotated with data-check=quick-ok.
@@ -110,7 +110,8 @@ jobs:
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out/video.html out/video.mp4 out/video-metadata.json assets/current-music.mp3 assets/brands/3-ai-tools.md templates/3-ai-tools.md SELECTION.md
+          git add out/video.html out/brief.md out/video.mp4 out/video-metadata.json assets/brands/3-ai-tools.md templates/3-ai-tools.md SELECTION.md
+          git add -f assets/current-music.mp3
           git add first-frame.png chat-impact.png midjourney-impact.png notion-impact.png cta-frame.png review/REVIEW.md review/pass-1/REVIEW.md || true
           git diff --cached --check
           git commit -m "Render 15-second 3 AI tools social video" || echo "No generated changes"
