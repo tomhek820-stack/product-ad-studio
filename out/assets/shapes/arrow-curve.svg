@@ -1,0 +1,4 @@
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 80 Q 60 10, 140 40 T 190 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<polygon points="185,20 195,32 180,38" fill="currentColor"/>
+</svg>
