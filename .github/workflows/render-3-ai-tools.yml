@@ -58,14 +58,14 @@ jobs:
           npx --yes givemotion still out/video.html -t 14.2 -o cta-frame.png
       - name: Review pass 1
         run: |
-          npx --yes givemotion review out/video.html --brief out/brief.md
+          npx --yes givemotion review out/video.html --brief out/brief.md --brief out/brief.md
           mkdir -p review/pass-1
           cp out/review/REVIEW.md review/pass-1/REVIEW.md
           cp out/review/overview.png review/pass-1/overview.png || true
           cat out/review/REVIEW.md
       - name: Review pass 2
         run: |
-          npx --yes givemotion review out/video.html
+          npx --yes givemotion review out/video.html --brief out/brief.md
           mkdir -p review
           cp out/review/REVIEW.md review/REVIEW.md
           test -s review/REVIEW.md
