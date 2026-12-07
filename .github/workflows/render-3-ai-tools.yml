@@ -2,7 +2,7 @@ name: Render 3 AI Tools short
 on:
   push:
     branches: ["video/3-ai-tools"]
-    paths: ["out/video.html","assets/**","templates/3-ai-tools.md","assets/brands/3-ai-tools.md",".github/workflows/render-3-ai-tools.yml"]
+    paths: ["out/video.html","assets/icons/**","assets/shapes/**","assets/illustrations/**","assets/brands/3-ai-tools.md","templates/3-ai-tools.md",".github/workflows/render-3-ai-tools.yml"]
   workflow_dispatch:
 permissions:
   contents: write
