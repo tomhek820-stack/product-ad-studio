@@ -7,4 +7,5 @@
 - Intentional brief CTA flash (1 second, as requested) is annotated with data-check=quick-ok.
 - Every scene contains icon, two shapes, illustration, hero text, and background.
 - Review sequence: doctor → check → snapshot --transitions → critical stills → review twice → render.
-- Output target: 1080×1920, H.264, 30fps, 15 seconds, below 15MB.
+- Output verified: 1080×1920, H.264, 30fps, 15.000s, 1,115,114 bytes (1.1 MB), AAC audio.
+- Visual review: review/REVIEW.md; two CLI review passes plus manual review of the final overview and five critical stills; final score 8.8/10.
